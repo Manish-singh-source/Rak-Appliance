@@ -1,4 +1,4 @@
-﻿<?php $page = 'about'; ?>
+<?php $page = 'about'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -511,6 +511,7 @@
       .about-hero-actions { flex-direction: column; align-items: stretch; }
     }
   </style>
+  <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body class="about-page">
   <main>

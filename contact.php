@@ -1,40 +1,23 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/includes/init.php';
+
 $page = 'contact';
-$contactStatus = '';
-$contactName = '';
-$contactEmail = '';
-$contactPhone = '';
-$contactSubject = '';
-$contactMessage = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $contactName = trim($_POST['name'] ?? '');
-    $contactEmail = trim($_POST['email'] ?? '');
-    $contactPhone = trim($_POST['phone'] ?? '');
-    $contactSubject = trim($_POST['subject'] ?? '');
-    $contactMessage = trim($_POST['message'] ?? '');
-
-    if ($contactName === '' || !filter_var($contactEmail, FILTER_VALIDATE_EMAIL) || $contactMessage === '') {
-        $contactStatus = 'error';
-    } else {
-        $safeSubject = str_replace(["\r", "\n"], ' ', $contactSubject);
-        $subject = 'Website enquiry' . ($safeSubject !== '' ? ': ' . $safeSubject : '');
-        $body = "Name: {$contactName}\nEmail: {$contactEmail}\nPhone: {$contactPhone}\nSubject: {$safeSubject}\n\nMessage:\n{$contactMessage}";
-        $headers = "From: RAK Appliances Website <no-reply@rakappliances.com>\r\n";
-        $headers .= "Reply-To: {$contactEmail}\r\n";
-        $headers .= "Content-Type: text/plain; charset=UTF-8";
-
-        if (mail('info@rakappliances.com', $subject, $body, $headers)) {
-            $contactStatus = 'success';
-            $contactName = $contactEmail = $contactPhone = $contactSubject = $contactMessage = '';
-        } else {
-            $contactStatus = 'unavailable';
-        }
-    }
+// Source: only contact_form or get_in_touch accepted here
+$source = $_GET['source'] ?? 'contact_form';
+if (!in_array($source, ['contact_form', 'get_in_touch'], true)) {
+    $source = 'contact_form';
 }
 
-function contactEscape($value) {
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+// Flash data
+$contactSuccess = flash_get('contact_success');
+$errorMsg       = flash_get('error', '');
+$formData       = flash_get('form_data', []);
+
+function cv(string $key, string $default = ''): string {
+    global $formData;
+    return htmlspecialchars((string)(($formData[$key] ?? '') ?: $default), ENT_QUOTES, 'UTF-8');
 }
 ?>
 <!DOCTYPE html>
@@ -42,8 +25,8 @@ function contactEscape($value) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contact RAK Appliances for product, motor manufacturing and business enquiries.">
-  <title>Contact Us | RAK Appliances</title>
+  <meta name="description" content="Get in touch with RAK Appliances. Send us a message and our team will get back to you.">
+  <title>Let's Talk | RAK Appliances</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -366,6 +349,7 @@ function contactEscape($value) {
       .contact-submit { grid-column: auto; }
     }
   </style>
+  <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body class="contact-page">
   <?php require __DIR__ . '/header.php'; ?>
@@ -373,15 +357,15 @@ function contactEscape($value) {
     <div class="breadcrumb-content">
       <a href="index.php">Home</a>
       <span>›</span>
-      <strong>Contact</strong>
+      <strong>Let's Talk</strong>
     </div>
   </nav>
   <main>
     <section class="contact-intro">
       <div class="contact-intro-inner">
-        <span class="contact-kicker">Contact RAK Appliances</span>
+        <span class="contact-kicker">Let's Talk</span>
         <h1>Get in touch</h1>
-        <p>Looking for something special? Have a question? Let us know, and we’ll get back to you soon.</p>
+        <p>Have a question or just want to say hello? Send us a message and we'll get back to you shortly.</p>
       </div>
     </section>
 
@@ -389,7 +373,7 @@ function contactEscape($value) {
       <div class="contact-layout">
         <aside class="contact-info">
           <h2>RAK Appliances</h2>
-          <p>Connect with our team about home appliances, motors, manufacturing or business enquiries.</p>
+          <p>Connect with our team about home appliances, manufacturing, products, or any other question.</p>
 
           <ul class="contact-details">
             <li class="contact-detail">
@@ -422,7 +406,7 @@ function contactEscape($value) {
           </ul>
 
           <a class="contact-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Unit+No-B%2C+Plot+No-1%2C+36+Chandivali+Farm+Road%2C+Mumbai+400072" target="_blank" rel="noopener noreferrer">
-            Get directions <span aria-hidden="true">↗</span>
+            Get directions <span aria-hidden="true">→</span>
           </a>
         </aside>
 
@@ -430,36 +414,41 @@ function contactEscape($value) {
           <h2 id="contact-form-title">Send us a message</h2>
           <p>Share a few details and our team will get back to you.</p>
 
-          <?php if ($contactStatus === 'success'): ?>
-            <p class="contact-status contact-status-success" role="status">Thanks for reaching out. Your message has been sent.</p>
-          <?php elseif ($contactStatus === 'error'): ?>
-            <p class="contact-status contact-status-error" role="alert">Please enter your name, a valid email address and a message.</p>
-          <?php elseif ($contactStatus === 'unavailable'): ?>
-            <p class="contact-status contact-status-unavailable" role="status">The message could not be sent right now. Please email <a href="mailto:info@rakappliances.com">info@rakappliances.com</a> or call us.</p>
+          <?php if ($contactSuccess): ?>
+            <p class="contact-status contact-status-success" role="status">
+              Thanks for reaching out! Your message has been received. We&rsquo;ll get back to you shortly.
+            </p>
+          <?php elseif ($errorMsg): ?>
+            <p class="contact-status contact-status-error" role="alert"><?= htmlspecialchars($errorMsg, ENT_QUOTES, 'UTF-8') ?></p>
           <?php endif; ?>
 
-          <form class="contact-form" method="post" action="contact.php">
+          <form class="contact-form" method="post" action="actions/submit-contact.php">
+            <?= csrf_field() ?>
+            <input type="hidden" name="source" value="contact_form">
+            <input type="hidden" name="_idem" value="<?= e(generate_idempotency_key()) ?>">
+            <!-- Honeypot -->
+            <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off">
             <div class="contact-field">
               <label for="contact-name">Name *</label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" value="<?= contactEscape($contactName) ?>" required>
+              <input id="contact-name" name="name" type="text" autocomplete="name" value="<?= cv('name') ?>" required>
             </div>
             <div class="contact-field">
               <label for="contact-email">Email *</label>
-              <input id="contact-email" name="email" type="email" autocomplete="email" value="<?= contactEscape($contactEmail) ?>" required>
+              <input id="contact-email" name="email" type="email" autocomplete="email" value="<?= cv('email') ?>" required>
             </div>
             <div class="contact-field">
               <label for="contact-phone">Phone</label>
-              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" value="<?= contactEscape($contactPhone) ?>">
+              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" value="<?= cv('phone') ?>">
             </div>
             <div class="contact-field">
               <label for="contact-subject">Subject</label>
-              <input id="contact-subject" name="subject" type="text" value="<?= contactEscape($contactSubject) ?>">
+              <input id="contact-subject" name="subject" type="text" value="<?= cv('subject') ?>">
             </div>
             <div class="contact-field contact-field-full">
               <label for="contact-message">Message *</label>
-              <textarea id="contact-message" name="message" required><?= contactEscape($contactMessage) ?></textarea>
+              <textarea id="contact-message" name="message" required><?= cv('message') ?></textarea>
             </div>
-            <button class="contact-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
+            <button class="contact-submit" type="submit">Send message <span aria-hidden="true">→</span></button>
           </form>
         </section>
       </div>

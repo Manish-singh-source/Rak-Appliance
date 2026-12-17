@@ -19,7 +19,7 @@
               <li><a href="manufacturing.php">Manufacturing</a></li>
               <li><a href="certifications.php">Quality &amp; Certifications</a></li>
               <li><a href="products.php">Products</a></li>
-              <li><a href="contact.php">Contact Us</a></li>
+              <li><a href="enquiry.php">Business Enquiry</a></li>
               <li><a href="register.php">Register</a></li>
             </ul>
           </div>
@@ -63,7 +63,7 @@
                 <a href="tel:02228576116">02228576116</a>
               </li>
             </ul>
-            <a href="contact.php" class="f-enquiry">Business Enquiry
+            <a href="enquiry.php" class="f-enquiry">Business Enquiry
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </a>
           </div>

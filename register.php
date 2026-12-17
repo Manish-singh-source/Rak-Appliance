@@ -1,13 +1,17 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/includes/init.php';
+
 $page = 'register';
-$submitted = false;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $submitted = true;
-}
+// Flash data
+$regSuccess = flash_get('reg_success');
+$errorMsg   = flash_get('error', '');
+$formData   = flash_get('form_data', []);
 
-function registrationEscape($value) {
-    return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+function rv(string $key, $default = '') {
+    global $formData;
+    return $formData[$key] ?? $default;
 }
 ?>
 <!DOCTYPE html>
@@ -15,8 +19,8 @@ function registrationEscape($value) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Register with RAK Appliances for product enquiries and wholesale registrations.">
-  <title>Register with RAK Appliances</title>
+  <meta name="description" content="Vendor To Us - Register with RAK Appliances for product enquiries and wholesale registrations.">
+  <title>Vendor To Us | RAK Appliances</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -262,7 +266,7 @@ function registrationEscape($value) {
       font-size: 12px;
     }
     .registration-success {
-      display: <?= $submitted ? 'flex' : 'none' ?>;
+      display: <?= $regSuccess ? 'flex' : 'none' ?>;
       align-items: center;
       gap: 10px;
       margin-bottom: 20px;
@@ -328,6 +332,7 @@ function registrationEscape($value) {
       .register-hero::after { animation: none; }
     }
   </style>
+  <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body class="register-page">
   <?php require __DIR__ . '/header.php'; ?>
@@ -336,7 +341,7 @@ function registrationEscape($value) {
     <div class="breadcrumb-content">
       <a href="index.php">Home</a>
       <span>›</span>
-      <strong>Register with RAK Appliances</strong>
+      <strong>Vendor To Us</strong>
     </div>
   </nav>
 
@@ -358,40 +363,52 @@ function registrationEscape($value) {
 
         <div class="register-form-card">
           <div class="register-form-head">
-            <span>Registration Form</span>
+            <span>Vendor To Us</span>
             <h2>Tell us about your requirements</h2>
           </div>
 
-          <form class="registration-form" method="post" action="register.php" id="registrationForm">
-            <div class="registration-success" id="registrationSuccess" role="status">
+          <?php if ($regSuccess): ?>
+            <div class="registration-success" style="display:flex;" role="status">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
-              Thank you. Your registration has been submitted.
+              Thank you, <?= e($regSuccess['name']) ?>. Your registration has been submitted. Reference: <strong><?= e($regSuccess['reference']) ?></strong>
             </div>
+          <?php else: ?>
+          <?php if ($errorMsg !== ''): ?>
+            <div class="registration-success" style="display:flex;background:#fff4f3;border-color:#f0c0bb;color:#8b2a22;" role="alert">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>
+              <?= e($errorMsg) ?>
+            </div>
+          <?php endif; ?>
+          <form class="registration-form" method="post" action="actions/submit-registration.php" id="registrationForm">
+            <?= csrf_field() ?>
+            <input type="hidden" name="_idem" value="<?= e(generate_idempotency_key()) ?>">
+            <!-- Honeypot -->
+            <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off">
 
             <div class="form-grid">
               <div class="form-field">
                 <label for="fullName">Full Name *</label>
-                <input id="fullName" name="full_name" type="text" autocomplete="name" required>
+                <input id="fullName" name="full_name" type="text" autocomplete="name" value="<?= e(rv('full_name')) ?>" required>
               </div>
               <div class="form-field">
                 <label for="companyName">Company / Shop Name <span class="optional">(Optional)</span></label>
-                <input id="companyName" name="company_name" type="text" autocomplete="organization">
+                <input id="companyName" name="company_name" type="text" autocomplete="organization" value="<?= e(rv('company_name')) ?>">
               </div>
               <div class="form-field">
                 <label for="mobile">Mobile Number *</label>
-                <input id="mobile" name="mobile" type="tel" autocomplete="tel" pattern="[0-9+() -]{8,20}" required>
+                <input id="mobile" name="mobile" type="tel" autocomplete="tel" pattern="[0-9+() -]{8,20}" value="<?= e(rv('mobile')) ?>" required>
               </div>
               <div class="form-field">
                 <label for="email">Email Address *</label>
-                <input id="email" name="email" type="email" autocomplete="email" required>
+                <input id="email" name="email" type="email" autocomplete="email" value="<?= e(rv('email')) ?>" required>
               </div>
               <div class="form-field">
                 <label for="state">State *</label>
-                <input id="state" name="state" type="text" autocomplete="address-level1" required>
+                <input id="state" name="state" type="text" autocomplete="address-level1" value="<?= e(rv('state')) ?>" required>
               </div>
               <div class="form-field">
                 <label for="city">City *</label>
-                <input id="city" name="city" type="text" autocomplete="address-level2" required>
+                <input id="city" name="city" type="text" autocomplete="address-level2" value="<?= e(rv('city')) ?>" required>
               </div>
               <div class="form-field full">
                 <label for="address">Full Address *</label>
@@ -409,7 +426,7 @@ function registrationEscape($value) {
               </div>
               <div class="form-field">
                 <label for="quantity">Quantity Required *</label>
-                <input id="quantity" name="quantity" type="number" min="1" step="1" required>
+                <input id="quantity" name="quantity" type="number" min="1" step="1" value="<?= e(rv('quantity')) ?>" required>
               </div>
               <div class="form-field full">
                 <span class="purchase-label">Purchase Type *</span>
@@ -442,6 +459,7 @@ function registrationEscape($value) {
               </button>
             </div>
           </form>
+          <?php endif; ?>
         </div>
       </div>
     </section>

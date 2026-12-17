@@ -24,8 +24,8 @@
     <li><a href="products.php"<?= $page === 'products' ? ' class="active" aria-current="page"' : '' ?>>Products</a></li>
     <li><a href="manufacturing.php"<?= $page === 'manufacturing' ? ' class="active" aria-current="page"' : '' ?>>Manufacturing</a></li>
     <li><a href="certifications.php"<?= $page === 'certifications' ? ' class="active" aria-current="page"' : '' ?>>Certifications</a></li>
-    <li><a href="contact.php"<?= $page === 'contact' ? ' class="active" aria-current="page"' : '' ?>>Contact</a></li>
-    <li><a href="register.php"<?= $page === 'register' ? ' class="active" aria-current="page"' : '' ?>>Register</a></li>
+    <li><a href="enquiry.php"<?= $page === 'enquiry' ? ' class="active" aria-current="page"' : '' ?>>Business Enquiry</a></li>
+    <li><a href="register.php"<?= $page === 'register' ? ' class="active" aria-current="page"' : '' ?>>Vendor To Us</a></li>
   </ul>
 
   <div class="nav-actions">

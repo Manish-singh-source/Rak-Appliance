@@ -78,6 +78,7 @@
     }
     @media(prefers-reduced-motion: reduce) { .showcase-slide, .catalog-thumb, .showcase-arrow { transition: none; } }
   </style>
+  <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body class="catalog-page">
   <?php require __DIR__ . '/header.php'; ?>

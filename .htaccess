@@ -1,0 +1,35 @@
+Options -Indexes
+
+# ── Protect private directories from HTTP access ─────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to config/
+    RewriteRule ^config(/.*)?$ - [F,L]
+
+    # Block direct access to storage/
+    RewriteRule ^storage(/.*)?$ - [F,L]
+
+    # Block direct access to scripts/
+    RewriteRule ^scripts(/.*)?$ - [F,L]
+
+    # Block direct access to database/
+    RewriteRule ^database(/.*)?$ - [F,L]
+
+    # Block direct access to classes/ (PHP class files)
+    RewriteRule ^classes(/.*)?$ - [F,L]
+
+    # Block direct access to includes/ (PHP include files)
+    RewriteRule ^includes(/.*)?$ - [F,L]
+
+    # Block direct access to vendor/ (Composer packages)
+    RewriteRule ^vendor(/.*)?$ - [F,L]
+</IfModule>
+
+# ── Security headers ─────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

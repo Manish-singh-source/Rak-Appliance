@@ -1,5 +1,34 @@
-
+# ── Large media ──────────────────────────────────────────────
 /assets/myimage/Rak video.mp4
+
+# ── Private configuration ─────────────────────────────────────
+/config/database.php
+/config/mail.php
+/config/analytics.php
+/config/*.json
+
+# ── Environment ───────────────────────────────────────────────
 .env
-/node_modules/
+.env.local
+.env.production
+
+# ── Composer vendor ───────────────────────────────────────────
 /vendor/
+composer.lock
+
+# ── Storage (logs, cache, uploads) ────────────────────────────
+/storage/logs/*.log
+/storage/cache/*.json
+/storage/cache/*.php
+
+# ── Database backups ──────────────────────────────────────────
+/database/backups/
+*.sql.gz
+
+# ── Temporary and OS files ────────────────────────────────────
+/node_modules/
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

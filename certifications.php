@@ -260,6 +260,7 @@
       .certification-card img { height: 175px; }
     }
   </style>
+  <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body class="certifications-page">
   <?php require __DIR__ . '/header.php'; ?>

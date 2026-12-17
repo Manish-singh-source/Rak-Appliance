@@ -1,4 +1,4 @@
-<?php $page = 'manufacturing'; ?>
+﻿<?php $page = 'manufacturing'; ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -969,6 +969,7 @@
 
     </style>
 
+  <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 
 <body class="manufacturing-page">
@@ -1112,10 +1113,10 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="contact.php"
+                                <a href="enquiry.php"
                                    class="motor-arrow"
                                    aria-label="Enquire about 750W Copper Motor">
-                                    ↗
+                                    →
                                 </a>
 
                             </div>
@@ -1159,10 +1160,10 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="contact.php"
+                                <a href="enquiry.php"
                                    class="motor-arrow"
                                    aria-label="Enquire about Bullet Hybrid Motor">
-                                    ↗
+                                    →
                                 </a>
 
                             </div>
@@ -1208,10 +1209,10 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="contact.php"
+                                <a href="enquiry.php"
                                    class="motor-arrow"
                                    aria-label="Enquire about Eco Hanging Motor">
-                                    ↗
+                                    →
                                 </a>
 
                             </div>
@@ -1257,10 +1258,10 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="contact.php"
+                                <a href="enquiry.php"
                                    class="motor-arrow"
                                    aria-label="Enquire about Hanging Motor">
-                                    ↗
+                                    →
                                 </a>
 
                             </div>
@@ -1304,10 +1305,10 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="contact.php"
+                                <a href="enquiry.php"
                                    class="motor-arrow"
                                    aria-label="Enquire about 750W Hybrid Motor">
-                                    ↗
+                                    →
                                 </a>
 
                             </div>
@@ -1351,10 +1352,10 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="contact.php"
+                                <a href="enquiry.php"
                                    class="motor-arrow"
                                    aria-label="Enquire about Bullet Motor with Fan">
-                                    ↗
+                                    →
                                 </a>
 
                             </div>
@@ -1398,10 +1399,10 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="contact.php"
+                                <a href="enquiry.php"
                                    class="motor-arrow"
                                    aria-label="Enquire about 1000W Copper Motor">
-                                    ↗
+                                    →
                                 </a>
 
                             </div>
@@ -1445,10 +1446,10 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="contact.php"
+                                <a href="enquiry.php"
                                    class="motor-arrow"
                                    aria-label="Enquire about Bullet Motor Copper">
-                                    ↗
+                                    →
                                 </a>
 
                             </div>
@@ -1492,10 +1493,10 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="contact.php"
+                                <a href="enquiry.php"
                                    class="motor-arrow"
                                    aria-label="Enquire about 800W Copper Motor">
-                                    ↗
+                                    →
                                 </a>
 
                             </div>
@@ -1730,8 +1731,8 @@
 
                 </div>
 
-                <a href="contact.php" class="cta-button">
-                    Get in Touch ↗
+                <a href="contact.php?source=get_in_touch" class="cta-button">
+                    Get in Touch →
                 </a>
 
             </div>
