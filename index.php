@@ -36,7 +36,7 @@
       </ul>
 
       <div class="hero-buttons">
-        <a href="#" class="btn btn-primary">Explore Products
+        <a href="products.php" class="btn btn-primary">Explore Products
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
         <a href="contact.php" class="btn btn-outline">Let's Talk
@@ -79,7 +79,7 @@
           </div>
         </div>
 
-        <a href="#" class="btn-discover">Discover More
+        <a href="about.php" class="btn-discover">Discover More
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
       </div>
@@ -94,7 +94,7 @@
           <span class="cat-line"></span>
           <h3>Mixers &amp;<br>Grinders</h3>
           <p>Built to Perform,<br>Designed to Last</p>
-          <a href="#" class="cat-btn">Explore Range
+          <a href="products.php" class="cat-btn">Explore Range
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
           </a>
         </div>
@@ -105,7 +105,7 @@
           <span class="cat-line"></span>
           <h3>Mixer<br>Motors</h3>
           <p>Engineered for<br>Performance</p>
-          <a href="#" class="cat-btn">Explore Motors
+          <a href="manufacturing.php" class="cat-btn">Explore Motors
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
           </a>
         </div>
@@ -163,27 +163,27 @@
     </div>
 
     <div class="products-track">
-      <a href="#" class="product-card" data-cat="mixer">
+      <a href="products.php" class="product-card" data-cat="mixer">
         <div class="product-img"><img src="assets/myimage/s1.png" alt="Mixer Grinder"></div>
         <h4>Mixer Grinder</h4>
       </a>
-      <a href="#" class="product-card" data-cat="mixer">
+      <a href="products.php" class="product-card" data-cat="mixer">
         <div class="product-img"><img src="assets/myimage/2mixer.png"Mixer Grinder"></div>
         <h4>Mixer Grinder</h4>
       </a>
-      <a href="#" class="product-card" data-cat="mixer">
+      <a href="products.php" class="product-card" data-cat="mixer">
         <div class="product-img"><img src="assets/myimage/3mixer.png" alt="Mixer Grinder"></div>
         <h4>Mixer Grinder</h4>
       </a>
-      <a href="#" class="product-card" data-cat="motor">
+      <a href="manufacturing.php" class="product-card" data-cat="motor">
         <div class="product-img"><img src="assets/myimage/about1.png" alt="Mixer Motor"></div>
         <h4>Mixer Motor</h4>
       </a>
-      <a href="#" class="product-card" data-cat="mixer">
+      <a href="products.php" class="product-card" data-cat="mixer">
         <div class="product-img"><img src="assets/myimage/s4.png" alt="Mixer Grinder"></div>
         <h4>Mixer Grinder</h4>
       </a>
-      <a href="#" class="product-card" data-cat="motor">
+      <a href="manufacturing.php" class="product-card" data-cat="motor">
         <div class="product-img"><img src="assets/myimage/motor.png" alt="Mixer Motor" style="object-position: 72% center;"></div>
         <h4>Mixer Motor</h4>
       </a>
@@ -208,7 +208,7 @@
 
         <p>Our focus on quality and innovation<br>drives our approach to home appliances.</p>
 
-        <a href="#" class="mfg-btn">Explore Our Manufacturing
+        <a href="manufacturing.php" class="mfg-btn">Explore Our Manufacturing
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
       </div>
