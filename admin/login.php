@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 <style>
   :root { --rak-primary:#58A494; --rak-dark:#087f7b; }
-  body { background:linear-gradient(135deg,#0d4545,#108e85); min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { background:linear-gradient(135deg,#0d4545,#108e85); min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; }
   .login-card { width:100%; max-width:420px; background:#fff; border-radius:18px; padding:40px 36px; box-shadow:0 24px 64px rgba(0,0,0,.22); }
   .login-logo { text-align:center; margin-bottom:28px; }
   .login-logo img { height:46px; }

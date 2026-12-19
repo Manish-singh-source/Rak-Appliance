@@ -96,9 +96,9 @@
       <div class="footer-container footer-bottom-inner">
         <p>&copy; <?= date('Y') ?> RAK Appliances Pvt. Ltd. All Rights Reserved.</p>
         <div class="fb-right">
-          <a href="#">Privacy Policy</a>
+          <a href="privacy-policy.php">Privacy Policy</a>
           <span class="fb-sep"></span>
-          <a href="#">Terms &amp; Conditions</a>
+          <a href="terms-conditions.php">Terms &amp; Conditions</a>
           <span class="fb-sep fb-sep-lg"></span>
           <div class="f-social">
             <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
@@ -110,3 +110,6 @@
       </div>
     </div>
   </footer>
+  <span class="whatsapp-float" aria-label="WhatsApp contact will be available soon" title="WhatsApp contact will be available soon" aria-disabled="true">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2A12.72 12.72 0 0 0 5.1 22.45L3.3 28.8l6.5-1.7A12.8 12.8 0 1 0 16.02 3.2Zm0 23.3c-2 0-3.96-.54-5.66-1.58l-.4-.24-3.86 1.01 1.03-3.76-.26-.4A10.42 10.42 0 1 1 16.02 26.5Zm5.72-7.8c-.31-.16-1.83-.9-2.12-1-.28-.1-.49-.16-.7.16-.2.31-.8 1-.98 1.21-.18.2-.36.23-.67.08-.31-.16-1.3-.48-2.47-1.53-.91-.8-1.53-1.81-1.71-2.12-.18-.31-.02-.48.13-.63.14-.13.31-.36.46-.54.16-.18.21-.31.31-.52.1-.2.05-.39-.02-.54-.08-.16-.7-1.68-.96-2.3-.25-.6-.51-.52-.7-.53l-.6-.01c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.56s1.1 2.97 1.25 3.18c.15.2 2.16 3.3 5.23 4.63.73.31 1.3.5 1.75.64.74.23 1.41.2 1.94.12.59-.09 1.83-.75 2.09-1.48.26-.72.26-1.34.18-1.47-.08-.13-.28-.2-.59-.36Z"/></svg>
+  </span>

@@ -4,7 +4,7 @@
   --teal-glass: rgba(17, 150, 143, 0.92);
   --white: #ffffff;
   --text-soft: rgba(255, 255, 255, 0.9);
-  --font: 'Lexend', sans-serif;
+  --font: Arial, sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -835,12 +835,42 @@ body { animation: rakPageFade .6s ease-out both; }
   }
 }
 
+@media (max-width: 600px) {
+  .partners-container { overflow: hidden; }
+  .partners-grid.partners-mobile-track {
+    display: flex;
+    width: max-content !important;
+    min-width: calc(100vw + 100px);
+    max-width: none;
+    margin: 24px 0 0 !important;
+    gap: 12px;
+    animation: partnersMobileSlide 22s linear infinite;
+    will-change: transform;
+  }
+  .partners-grid-2.partners-mobile-track { margin-top: 12px !important; animation-direction: reverse; }
+  .partners-mobile-track .partner-card,
+  .partners-mobile-track .partner-card:last-child:nth-child(odd) {
+    flex: 0 0 calc((100vw - 64px) / 2);
+    width: calc((100vw - 64px) / 2);
+    height: 96px;
+    grid-column: auto;
+    justify-self: auto;
+  }
+  .partners-mobile-track .partner-card img { object-fit: contain; padding: 10px; }
+  .partners-mobile-track:hover { animation-play-state: paused; }
+}
+
+@keyframes partnersMobileSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100px); }
+}
+
 /* ================= OUR PRODUCTS ================= */
 .products {
   background: #fbfbfb;
   padding: 70px 0 60px;
   color: #1c1c1c;
-  font-family: 'Josefin Sans', sans-serif;
+  font-family: var(--font);
 }
 
 .products-container {
@@ -884,7 +914,7 @@ body { animation: rakPageFade .6s ease-out both; }
   background: none;
   border: none;
   cursor: pointer;
-  font-family: 'Josefin Sans', sans-serif;
+  font-family: var(--font);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 2.5px;
@@ -1380,6 +1410,29 @@ body { animation: rakPageFade .6s ease-out both; }
 }
 
 .f-social a:hover { background: #fff; color: #0a4c4c; }
+
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #25d366;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .25);
+  cursor: default;
+}
+
+.whatsapp-float svg { width: 34px; height: 34px; fill: currentColor; }
+
+@media (max-width: 600px) {
+  .whatsapp-float { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+}
 
 @media (max-width: 1280px) {
   .footer-grid { grid-template-columns: 1fr 1fr; row-gap: 40px; }

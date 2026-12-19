@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
   <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body>
@@ -123,7 +123,7 @@
         <p>In collaboration with leading home appliance brands to drive innovation, reliability, and high-quality solutions in the home appliance industry.</p>
       </div>
 
-      <div class="partners-grid">
+      <div class="partners-grid partners-mobile-track partners-row-one">
         <div class="partner-card"><img src="assets/myimage/l2.png" alt="Partner logo"></div>
         <div class="partner-card"><img src="assets/myimage/l3.png" alt="Partner logo"></div>
         <div class="partner-card"><img src="assets/myimage/l4.png" alt="Partner logo"></div>
@@ -131,7 +131,7 @@
         <div class="partner-card"><img src="assets/myimage/l6.png" alt="Partner logo"></div>
       </div>
 
-      <div class="partners-grid partners-grid-2">
+      <div class="partners-grid partners-grid-2 partners-mobile-track partners-row-two">
         <div class="partner-card"><img src="assets/myimage/l7.png" alt="Partner logo"></div>
         <div class="partner-card"><img src="assets/myimage/crologo.webp" alt="Croma"></div>
         <div class="partner-card"><img src="assets/myimage/panasonic-logo.webp" alt="Panasonic"></div>
@@ -220,7 +220,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f8f86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h6l-1 9H9L8 2z"/><path d="M14 4h2a1 1 0 0 1 1 1v3a2 2 0 0 1-2 2h-1"/><rect x="6" y="11" width="10" height="11" rx="2" fill="#1f8f86"/><circle cx="11" cy="16.5" r="1.6" fill="#fff" stroke="none"/></svg>
             Mixer Grinder Production
           </span>
-        </div>
+        </div>             
 
         <div class="mfg-item">
           <img src="assets/myimage/c2.png" alt="Motor engineering">

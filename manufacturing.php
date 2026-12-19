@@ -53,7 +53,7 @@
         }
 
         body {
-            font-family: 'Manrope', sans-serif;
+            font-family: var(--font);
             background: #ffffff;
             color: var(--dark);
         }
