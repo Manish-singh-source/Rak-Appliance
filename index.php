@@ -123,18 +123,19 @@
         <p>In collaboration with leading home appliance brands to drive innovation, reliability, and high-quality solutions in the home appliance industry.</p>
       </div>
 
-      <div class="partners-grid partners-mobile-track partners-row-one">
-        <div class="partner-card"><img src="assets/myimage/l2.png" alt="Partner logo"></div>
-        <div class="partner-card"><img src="assets/myimage/l3.png" alt="Partner logo"></div>
-        <div class="partner-card"><img src="assets/myimage/l4.png" alt="Partner logo"></div>
-        <div class="partner-card"><img src="assets/myimage/l5.png" alt="Partner logo"></div>
-        <div class="partner-card"><img src="assets/myimage/l6.png" alt="Partner logo"></div>
-      </div>
-
-      <div class="partners-grid partners-grid-2 partners-mobile-track partners-row-two">
-        <div class="partner-card"><img src="assets/myimage/l7.png" alt="Partner logo"></div>
-        <div class="partner-card"><img src="assets/myimage/crologo.webp" alt="Croma"></div>
-        <div class="partner-card"><img src="assets/myimage/panasonic-logo.webp" alt="Panasonic"></div>
+      <div class="partners-slider">
+        <div class="partners-grid">
+          <div class="partner-card"><img src="assets/myimage/crologo.webp" alt="Croma"></div>
+          <div class="partner-card"><img src="assets/myimage/panasonic.png" alt="Panasonic"></div>
+          <div class="partner-card"><img src="assets/myimage/nestologo.png" alt="Nesto"></div>
+          <div class="partner-card"><img src="assets/myimage/sowbaghya.png" alt="Sowbhagya"></div>
+          <div class="partner-card"><img src="assets/myimage/isonic.png" alt="iSonic"></div>
+          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/crologo.webp" alt=""></div>
+          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/panasonic.png" alt=""></div>
+          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/nestologo.png" alt=""></div>
+          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/sowbaghya.png" alt=""></div>
+          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/isonic.png" alt=""></div>
+        </div>
       </div>
     </div>
   </section>
