@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="assets/myimage/favicon.png">
+  <link rel="icon" type="image/png" href="assets/myimage/favicon2.png">
   <title>RAK Appliances – Built to Perform, Designed to Last</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
