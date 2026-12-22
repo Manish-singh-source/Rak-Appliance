@@ -43,7 +43,9 @@ function renderPolicyMarkdown(string $markdown): string
 }
 function policyInlineMarkdown(string $text): string
 {
-    $escaped = htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $escaped = htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');             
+
+    
     $escaped = preg_replace('/\[\*\*(https?:\/\/[^\]]+)\*\*\]\((https?:\/\/[^)]+)\)/', '<a href="$2"><strong>$1</strong></a>', $escaped);
     $escaped = preg_replace('/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/', '<a href="$2">$1</a>', $escaped);
     $escaped = preg_replace('/\*\*(.+?)\*\*/', '<strong>$1</strong>', $escaped);
