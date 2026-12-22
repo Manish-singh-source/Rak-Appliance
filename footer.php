@@ -38,11 +38,6 @@
                 <span>Motors</span>
                 <svg class="f-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg>
               </a>
-              <a href="#" class="f-product">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1a8279" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><rect x="5" y="10" width="11" height="7" rx="1"/><circle cx="19" cy="11" r="0.8"/><circle cx="19" cy="14" r="0.8"/><polyline points="8 3 12 7 16 3"/></svg>
-                <span>Home Appliances</span>
-                <svg class="f-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></svg>
-              </a>
             </div>
           </div>
 
@@ -56,7 +51,7 @@
               </li>
               <li>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a8279" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-                <a href="mailto:info@rakappliances.com">info@rakappliances.com</a>
+                <a href="mailto:inquiry@rakappliances.com">inquiry@rakappliances.com</a>
               </li>
               <li>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="#1a8279"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
