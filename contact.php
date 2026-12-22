@@ -391,7 +391,7 @@ function cv(string $key, string $default = ''): string {
               </span>
               <div>
                 <span class="contact-detail-label">Email us</span>
-                <a href="mailto:info@rakappliances.com">info@rakappliances.com</a>
+                <a href="mailto:inquiry@rakappliances.com">inquiry@rakappliances.com</a>
               </div>
             </li>
             <li class="contact-detail">
@@ -400,7 +400,7 @@ function cv(string $key, string $default = ''): string {
               </span>
               <div>
                 <span class="contact-detail-label">Call us</span>
-                <a href="tel:+912266916700">+91 22 6691 6700</a>
+                <a href="tel:+912228576116">+91 22 2857 6116</a>
               </div>
             </li>
           </ul>
