@@ -1,5 +1,4 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/includes/init.php';
-require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/../includes/init.php';
 redirect(base_url('admin/login.php'));

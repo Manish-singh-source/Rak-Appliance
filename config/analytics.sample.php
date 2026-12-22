@@ -19,4 +19,9 @@ return [
 
     // Cache duration in seconds for GA4 API responses
     'cache_ttl' => 3600,
+
+    // OAuth sign-in (alternative to the service account): client JSON from Google Cloud,
+    // and where the refresh token is stored after "Connect Google Analytics".
+    'oauth_client_json' => __DIR__ . '/../storage/google-oauth-client.json',
+    'oauth_token_file'  => __DIR__ . '/../storage/google-oauth-token.json',
 ];

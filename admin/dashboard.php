@@ -67,6 +67,38 @@ $recentMsg = $pdo->query(
      ORDER BY created_at DESC LIMIT 5"
 )->fetchAll();
 
+// ── Google Analytics (GA4) — last 7 days ─────────────────────
+$gaDays       = 7;
+$gaConfigured = false;
+$gaError      = '';
+$gaSummary    = [];
+$gaDaily      = ['labels' => [], 'users' => []];
+try {
+    $ga           = new AnalyticsService();
+    $gaConfigured = $ga->isConfigured();
+    if ($gaConfigured) {
+        $sum = $ga->getSummary($gaDays);
+        if (!empty($sum['error'])) {
+            $gaError = $sum['error'];
+        } else {
+            $mv = $sum['rows'][0]['metricValues'] ?? [];
+            $gaSummary = [
+                'Active Users' => number_format((int)($mv[1]['value'] ?? 0)),
+                'New Users'    => number_format((int)($mv[2]['value'] ?? 0)),
+                'Sessions'     => number_format((int)($mv[0]['value'] ?? 0)),
+                'Page Views'   => number_format((int)($mv[3]['value'] ?? 0)),
+            ];
+            foreach (($ga->getSessionData($gaDays)['rows'] ?? []) as $row) {
+                $d = $row['dimensionValues'][0]['value'] ?? '';
+                $gaDaily['labels'][] = strlen($d) === 8 ? date('d M', strtotime($d)) : $d;
+                $gaDaily['users'][]  = (int)($row['metricValues'][2]['value'] ?? 0);
+            }
+        }
+    }
+} catch (\Throwable $e) {
+    $gaError = $e->getMessage();
+}
+
 function statusBadge(string $status): string {
     $map = [
         'New'         => 'badge-new',
@@ -168,6 +200,37 @@ require __DIR__ . '/includes/header.php';
     <h5>Monthly Vendor To Us (last 6 months)</h5>
     <canvas id="chartRegistrations" height="90"></canvas>
   </div>
+</div>
+
+<!-- ── Website analytics (GA4) ────────────────────────────── -->
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h5 class="admin-card-title">Website Analytics · last <?= $gaDays ?> days</h5>
+    <a href="<?= e(base_url('admin/analytics/index.php')) ?>" class="btn-rak-outline" style="font-size:12px;padding:5px 13px;">Full report</a>
+  </div>
+  <?php if (!$gaConfigured): ?>
+    <div class="empty-state" style="padding:24px 20px;">
+      <p>Google Analytics is not connected yet. Add the service account key file at
+        <code>storage/google-service-account.json</code> (see GOOGLE-ANALYTICS-SETUP.md).</p>
+    </div>
+  <?php elseif ($gaError): ?>
+    <div class="empty-state" style="padding:24px 20px;">
+      <p style="color:#c0392b;">Could not load Google Analytics data: <?= e($gaError) ?></p>
+      <p><a href="<?= e(base_url('admin/analytics/index.php')) ?>">Connect a Google account on the Google Analytics page</a></p>
+    </div>
+  <?php else: ?>
+    <div class="stat-grid" style="grid-template-columns:repeat(4,1fr);padding:16px;">
+      <?php foreach ($gaSummary as $label => $val): ?>
+        <div class="stat-card stat-card--enq">
+          <div class="stat-label"><?= e($label) ?></div>
+          <div class="stat-value"><?= e($val) ?></div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+    <?php if ($gaDaily['labels']): ?>
+      <div style="padding:0 16px 16px;"><canvas id="chartGaUsers" height="60"></canvas></div>
+    <?php endif; ?>
+  <?php endif; ?>
 </div>
 
 <!-- ── Recent data tables ─────────────────────────────────── -->
@@ -298,6 +361,27 @@ require __DIR__ . '/includes/header.php';
     },
     options: opts
   });
+
+  var gaEl = document.getElementById('chartGaUsers');
+  if (gaEl) {
+    new Chart(gaEl, {
+      type: 'line',
+      data: {
+        labels: <?= json_encode($gaDaily['labels']) ?>,
+        datasets: [{
+          label: 'Users',
+          data: <?= json_encode($gaDaily['users']) ?>,
+          borderColor: '#087f7b',
+          backgroundColor: 'rgba(8,127,123,.08)',
+          borderWidth: 2.5,
+          pointBackgroundColor: '#087f7b',
+          tension: .3,
+          fill: true
+        }]
+      },
+      options: opts
+    });
+  }
 })();
 </script>
 

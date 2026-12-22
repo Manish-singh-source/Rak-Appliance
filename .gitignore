@@ -6,6 +6,7 @@
 /config/mail.php
 /config/analytics.php
 /config/*.json
+/storage/*.json
 
 # ── Environment ───────────────────────────────────────────────
 .env

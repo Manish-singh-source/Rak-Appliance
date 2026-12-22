@@ -22,6 +22,10 @@ try {
         $pagesData   = $analytics->getTopPages($days);
         $sourcesData = $analytics->getTrafficSources($days);
 
+        if (!empty($summaryData['error'])) {
+            $gaError = 'Could not load Google Analytics data: ' . $summaryData['error'];
+        }
+
         // Parse summary
         if (!empty($summaryData['rows'][0]['metricValues'])) {
             $mv = $summaryData['rows'][0]['metricValues'];
@@ -76,6 +80,13 @@ try {
     $gaError = 'Analytics service error: ' . $e->getMessage();
 }
 
+$oauthConnected = $analytics?->isOAuthConnected() ?? false;
+$oauthEmail     = $analytics?->getConnectedEmail() ?? '';
+$hasOAuthClient = $analytics?->hasOAuthClient() ?? false;
+
+$flashType = flash_has('error') ? 'error' : 'success';
+$flashMsg  = flash_get('success') ?: flash_get('error');
+
 $adminName = $_SESSION['admin_name'] ?? 'Admin';
 $pageTitle = 'Google Analytics';
 require_once __DIR__ . '/../includes/header.php';
@@ -91,6 +102,33 @@ require_once __DIR__ . '/../includes/header.php';
     <?php foreach ([7, 14, 30, 60, 90] as $d): ?>
     <a href="?days=<?= $d ?>" class="btn btn-sm <?= $days === $d ? 'btn-primary' : 'btn-outline-secondary' ?>"><?= $d ?>d</a>
     <?php endforeach; ?>
+  </div>
+</div>
+
+<!-- Google account connection -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <?php if ($oauthConnected): ?>
+      <div>
+        <strong>Connected to Google</strong>
+        <span class="text-muted">as <?= e($oauthEmail ?: 'your Google account') ?></span>
+      </div>
+      <form method="post" action="<?= e(base_url('admin/analytics/oauth-disconnect.php')) ?>" class="m-0">
+        <?= csrf_field() ?>
+        <button type="submit" class="btn btn-sm btn-outline-secondary">Disconnect</button>
+      </form>
+    <?php elseif ($hasOAuthClient): ?>
+      <div>
+        <strong>Google account not connected.</strong>
+        <span class="text-muted">Sign in with an account that can view the GA4 property (e.g. inquiry@rakappliances.com).</span>
+      </div>
+      <a href="<?= e(base_url('admin/analytics/oauth-connect.php')) ?>" class="btn btn-sm btn-primary">Connect Google Analytics</a>
+    <?php else: ?>
+      <div class="text-muted small">
+        To sign in with a Google account, place the OAuth client JSON from Google Cloud at
+        <code>storage/google-oauth-client.json</code>.
+      </div>
+    <?php endif; ?>
   </div>
 </div>
 
