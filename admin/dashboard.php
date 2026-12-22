@@ -155,7 +155,7 @@ require __DIR__ . '/includes/header.php';
   <div class="stat-card stat-card--reg">
     <div class="stat-card-top">
       <div>
-        <div class="stat-label">Vendor To Us</div>
+        <div class="stat-label">Vendor Registrations</div>
       </div>
       <div class="stat-icon">
         <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -197,7 +197,7 @@ require __DIR__ . '/includes/header.php';
     <canvas id="chartEnquiries" height="90"></canvas>
   </div>
   <div class="chart-card">
-    <h5>Monthly Vendor To Us (last 6 months)</h5>
+    <h5>Monthly Vendor Registrations (last 6 months)</h5>
     <canvas id="chartRegistrations" height="90"></canvas>
   </div>
 </div>
@@ -264,11 +264,11 @@ require __DIR__ . '/includes/header.php';
     </div>
   </div>
 
-  <!-- Recent Vendor To Us -->
+  <!-- Recent Vendor Registrations -->
   <div>
     <div class="admin-card">
       <div class="admin-card-head">
-        <h5 class="admin-card-title">Recent Vendor To Us</h5>
+        <h5 class="admin-card-title">Recent Vendor Registrations</h5>
         <a href="<?= e(base_url('admin/registrations/index.php')) ?>" class="btn-rak-outline" style="font-size:12px;padding:5px 13px;">View all</a>
       </div>
       <?php if (empty($recentReg)): ?>

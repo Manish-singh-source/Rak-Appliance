@@ -45,7 +45,7 @@ class MailService
         if (!$reg) return;
 
         $to      = $this->cfg['admin_email'];
-        $subject = 'New Vendor To Us: ' . $reg['full_name'] . ' — ' . $reg['reference_number'];
+        $subject = 'New Vendor Registration: ' . $reg['full_name'] . ' — ' . $reg['reference_number'];
         $html    = $this->registrationEmailHtml($reg);
         $text    = $this->registrationEmailText($reg);
 
@@ -128,8 +128,8 @@ class MailService
         $msg  = htmlspecialchars($reg['message'] ?: '—', ENT_QUOTES, 'UTF-8');
         $date = date('d M Y, H:i', strtotime($reg['created_at']));
 
-        return $this->emailWrap("New Vendor To Us — $ref", "
-            <h2 style='color:#087f7b;margin:0 0 16px'>New Vendor To Us Received</h2>
+        return $this->emailWrap("New Vendor Registration — $ref", "
+            <h2 style='color:#087f7b;margin:0 0 16px'>New Vendor Registration Received</h2>
             <p style='color:#555;margin:0 0 20px'>Reference: <strong>$ref</strong> — $date</p>
             <table style='width:100%;border-collapse:collapse;font-size:14px'>
               <tr><td style='padding:8px 12px;background:#f5faf9;color:#666;width:140px'>Name</td><td style='padding:8px 12px;border-bottom:1px solid #e8f0ee'>$name</td></tr>
@@ -146,7 +146,7 @@ class MailService
 
     private function registrationEmailText(array $reg): string
     {
-        return "New Vendor To Us: {$reg['reference_number']}\n\n"
+        return "New Vendor Registration: {$reg['reference_number']}\n\n"
             . "Name: {$reg['full_name']}\nCompany: {$reg['company_name']}\n"
             . "Email: {$reg['email']}\nMobile: {$reg['mobile']}\n"
             . "Product: {$reg['product']}\nType: {$reg['purchase_type']}\n"

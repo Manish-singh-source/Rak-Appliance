@@ -5,7 +5,7 @@
 return [
     'host'     => 'localhost',
     'port'     => '3306',
-    'dbname'   => 'rak_appliances',
+    'dbname'   => 'rak',
     'username' => 'root',
     'password' => '',
     'charset'  => 'utf8mb4',

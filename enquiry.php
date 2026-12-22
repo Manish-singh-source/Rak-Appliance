@@ -92,16 +92,6 @@ function bv(string $key, $default = '') {
       border-radius: 50%;
       content: "";
     }
-    .register-aside-icon {
-      display: grid;
-      width: 54px;
-      height: 54px;
-      margin-bottom: 22px;
-      place-items: center;
-      border: 1px solid rgba(255,255,255,.24);
-      border-radius: 50%;
-      background: rgba(255,255,255,.1);
-    }
     .register-aside h2 {
       margin: 0 0 12px;
       font-size: 24px;
@@ -340,9 +330,6 @@ function bv(string $key, $default = '') {
     <section class="register-content">
       <div class="register-layout">
         <aside class="register-aside">
-          <div class="register-aside-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
-          </div>
           <h2>Partner with RAK</h2>
           <p>Share your business requirements and our team will reach out within 1–2 business days with a tailored proposal.</p>
           <ul class="register-benefits">

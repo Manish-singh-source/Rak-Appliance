@@ -19,7 +19,7 @@ $flashSuccess = flash_get('success');
 $flashError   = flash_get('error');
 
 $adminName = $_SESSION['admin_name'] ?? 'Admin';
-$pageTitle = 'Vendor To Us: ' . $reg['full_name'];
+$pageTitle = 'Vendor Registration: ' . $reg['full_name'];
 require_once __DIR__ . '/../includes/header.php';
 
 function reg_badge(string $status): string {
@@ -36,7 +36,7 @@ function reg_badge(string $status): string {
 
 <div class="d-flex align-items-center gap-2 mb-4">
   <a href="index.php" class="btn btn-sm btn-outline-secondary">← Back</a>
-  <h1 class="page-title mb-0 ms-2">Vendor To Us Detail</h1>
+  <h1 class="page-title mb-0 ms-2">Vendor Registration Detail</h1>
 </div>
 
 <?php if ($flashSuccess): ?>
@@ -55,7 +55,7 @@ function reg_badge(string $status): string {
   <div class="col-lg-8">
     <div class="card shadow-sm mb-4">
       <div class="card-header d-flex align-items-center justify-content-between py-3">
-        <span class="fw-semibold">Vendor To Us Info</span>
+        <span class="fw-semibold">Vendor Registration Info</span>
         <div class="d-flex align-items-center gap-2">
           <code class="text-muted small"><?= e($reg['reference_number']) ?></code>
           <span class="badge <?= reg_badge($reg['status']) ?> ms-1"><?= e($reg['status']) ?></span>

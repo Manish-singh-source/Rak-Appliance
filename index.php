@@ -20,10 +20,10 @@
 
     <!-- Hero content -->
     <div class="hero-content">
-      <div class="badge">
+      <!-- <div class="badge">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>
         Welcome to RAK Appliances
-      </div>
+      </div> -->
 
       <h1>Built to Perform,<br>Designed to Last</h1>
       <span class="title-line"></span>
@@ -56,9 +56,6 @@
 
       <div class="about-content">
         <div class="about-badge">
-          <span class="about-badge-icon">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h9l-1 9H8L7 3z"/><path d="M16 5h2a1 1 0 0 1 1 1v3a2 2 0 0 1-2 2h-1.5"/><rect x="6" y="12" width="11" height="9" rx="2"/><circle cx="11.5" cy="16.5" r="1.5"/></svg>
-          </span>
           About Us
         </div>
 
@@ -170,7 +167,7 @@
         <h4>Mixer Grinder</h4>
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
-        <div class="product-img"><img src="assets/myimage/2mixer.png"Mixer Grinder"></div>
+        <div class="product-img"><img src="assets/myimage/2mixer.png" alt="Mixer Grinder"></div>
         <h4>Mixer Grinder</h4>
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
@@ -201,7 +198,6 @@
     <div class="mfg-container">
       <div class="mfg-content">
         <div class="mfg-badge">
-          <svg width="26" height="22" viewBox="0 0 26 22" fill="#1f8f86" aria-hidden="true"><path d="M1 21V10l5-3v3l5-3v3l5-3V3h2v-2h2v2h2v-2h2v20H1z"/><rect x="4" y="14" width="3" height="3" fill="#fff"/><rect x="10" y="14" width="3" height="3" fill="#fff"/><rect x="16" y="14" width="3" height="3" fill="#fff"/></svg>
           Our Manufacturing Capabilities
         </div>
 

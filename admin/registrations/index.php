@@ -37,7 +37,7 @@ $flashSuccess  = flash_get('success');
 $flashError    = flash_get('error');
 
 $adminName = $_SESSION['admin_name'] ?? 'Admin';
-$pageTitle = 'Vendor To Us';
+$pageTitle = 'Vendor Registrations';
 require_once __DIR__ . '/../includes/header.php';
 
 function sort_link(string $label, string $col, string $current, string $dir, array $filters): string {
@@ -61,7 +61,7 @@ function status_badge_class(string $status): string {
 
 <div class="page-header d-flex align-items-center justify-content-between mb-4">
   <div>
-    <h1 class="page-title">Vendor To Us</h1>
+    <h1 class="page-title">Vendor Registrations</h1>
     <p class="text-muted mb-0">Manage dealer/distributor vendor requests</p>
   </div>
   <a href="export.php?<?= http_build_query(array_filter($filters)) ?>" class="btn btn-outline-secondary btn-sm">

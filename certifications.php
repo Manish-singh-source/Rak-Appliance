@@ -301,10 +301,10 @@
           <figcaption>ISO</figcaption>
         </figure>
         <figure class="certification-card">
-          <button class="certification-image-trigger" type="button" aria-label="View full-size Government e Marketplace logo">
-            <img src="assets/myimage/certification-04.png" alt="Government e Marketplace logo">
+          <button class="certification-image-trigger" type="button" aria-label="View full-size Government e-Marketplace logo">
+            <img src="assets/myimage/certification-04.png" alt="Government e-Marketplace logo">
           </button>
-          <figcaption>Government e Marketplace</figcaption>
+          <figcaption>Government e-Marketplace</figcaption>
         </figure>
         <figure class="certification-card">
           <button class="certification-image-trigger" type="button" aria-label="View full-size Startup India and DPIIT marks">

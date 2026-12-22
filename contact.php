@@ -26,7 +26,7 @@ function cv(string $key, string $default = ''): string {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Get in touch with RAK Appliances. Send us a message and our team will get back to you.">
-  <title>Let's Talk | RAK Appliances</title>
+  <title>Get in Touch | RAK Appliances</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -357,7 +357,7 @@ function cv(string $key, string $default = ''): string {
     <div class="breadcrumb-content">
       <a href="index.php">Home</a>
       <span>›</span>
-      <strong>Let's Talk</strong>
+      <strong>Get in Touch</strong>
     </div>
   </nav>
   <main>
@@ -400,7 +400,7 @@ function cv(string $key, string $default = ''): string {
               </span>
               <div>
                 <span class="contact-detail-label">Call us</span>
-                <a href="tel:+912228576116">+91 22 2857 6116</a>
+                <a href="tel:+919870206980">+91 98702 06980</a>
               </div>
             </li>
           </ul>

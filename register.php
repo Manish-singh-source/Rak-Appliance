@@ -19,8 +19,8 @@ function rv(string $key, $default = '') {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Vendor To Us - Register with RAK Appliances for product enquiries and wholesale registrations.">
-  <title>Vendor To Us | RAK Appliances</title>
+  <meta name="description" content="Become a Vendor - Register with RAK Appliances for product enquiries and wholesale registrations.">
+  <title>Become a Vendor | RAK Appliances</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -91,16 +91,6 @@ function rv(string $key, $default = '') {
       border: 1px solid rgba(255,255,255,.15);
       border-radius: 50%;
       content: "";
-    }
-    .register-aside-icon {
-      display: grid;
-      width: 54px;
-      height: 54px;
-      margin-bottom: 22px;
-      place-items: center;
-      border: 1px solid rgba(255,255,255,.24);
-      border-radius: 50%;
-      background: rgba(255,255,255,.1);
     }
     .register-aside h2 {
       margin: 0 0 12px;
@@ -341,7 +331,7 @@ function rv(string $key, $default = '') {
     <div class="breadcrumb-content">
       <a href="index.php">Home</a>
       <span>›</span>
-      <strong>Vendor To Us</strong>
+      <strong>Become a Vendor</strong>
     </div>
   </nav>
 
@@ -349,9 +339,6 @@ function rv(string $key, $default = '') {
     <section class="register-content">
       <div class="register-layout">
         <aside class="register-aside">
-          <div class="register-aside-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-          </div>
           <h2>Grow with RAK</h2>
           <p>Register your interest and discover dependable products, reliable support and long-term partnership opportunities.</p>
           <ul class="register-benefits">
@@ -363,7 +350,7 @@ function rv(string $key, $default = '') {
 
         <div class="register-form-card">
           <div class="register-form-head">
-            <span>Vendor To Us</span>
+            <span>Become a Vendor</span>
             <h2>Tell us about your requirements</h2>
           </div>
 
@@ -415,7 +402,7 @@ function rv(string $key, $default = '') {
                 <textarea id="address" name="address" autocomplete="street-address" required></textarea>
               </div>
               <div class="form-field">
-                <label for="product">Product Interested In *</label>
+                <label for="product">Product of Interest *</label>
                 <select id="product" name="product" required>
                   <option value="">Select a product</option>
                   <option>Mixer Grinder</option>

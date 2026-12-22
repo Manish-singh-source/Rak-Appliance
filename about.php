@@ -522,7 +522,7 @@
           <h1>ABOUT RAK</h1>
         </div>
         <div class="about-hero-visual">
-          <img src="assets/myimage/about-grinding.jpg" alt="Metal grinding sparks in a manufacturing workshop">
+          <img src="assets/myimage/about-banner.png" alt="Metal grinding sparks in a manufacturing workshop">
         </div>
       </div>
     </section>

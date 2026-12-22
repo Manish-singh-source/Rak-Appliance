@@ -450,23 +450,14 @@ body { animation: rakPageFade .6s ease-out both; }
 .about-badge {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px 20px 6px 7px;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 20px;
   background: #127a72;
   color: #fff;
   border-radius: 30px;
   font-size: 17px;
   font-weight: 400;
-}
-
-.about-badge-icon {
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .about-content h2 {
@@ -754,10 +745,14 @@ body { animation: rakPageFade .6s ease-out both; }
 
 .partners-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 14px;
   margin-top: 72px;
 }
+
+.partners-grid .partner-card:nth-child(-n+3) { grid-column: span 2; }
+.partners-grid .partner-card:nth-child(4) { grid-column: 2 / span 2; }
+.partners-grid .partner-card:nth-child(5) { grid-column: 4 / span 2; }
 
 .partners-slider { width: 100%; }
 
@@ -806,7 +801,7 @@ body { animation: rakPageFade .6s ease-out both; }
 
 @media (max-width: 1024px) {
   .partners-head h2 { font-size: 48px; }
-  .partners-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 50px; gap: 10px; }
+  .partners-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 50px; gap: 10px; }
   .partners-grid-2 .partner-card { height: 128px; }
 }
 
@@ -1049,7 +1044,6 @@ body { animation: rakPageFade .6s ease-out both; }
 .mfg-badge {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
   padding: 9px 22px;
   border: 1.5px solid #1f8f86;
   border-radius: 30px;
@@ -1153,7 +1147,7 @@ body { animation: rakPageFade .6s ease-out both; }
 }
 
 @media (max-width: 700px) {
-  .mfg-badge { font-size: 13px; padding: 8px 16px; gap: 10px; }
+  .mfg-badge { font-size: 13px; padding: 8px 16px; }
   .mfg-content h2 { font-size: 32px; margin-top: 22px; }
   .mfg-content p { font-size: 17px; }
   .mfg-content p br { display: none; }
