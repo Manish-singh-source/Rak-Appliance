@@ -68,12 +68,11 @@ try {
         'idempotency_key'  => $idempotencyKey,
     ]);
 
-    // Email notification (non-blocking)
+    // Thank-you email to the client + notification to admin (never blocks the form)
     try {
-        $mail = new MailService();
-        $mail->notifyNewContact($result['id']);
+        (new MailService())->contactSubmitted($result['id']);
     } catch (\Throwable $e) {
-        error_log('Contact email notification failed: ' . $e->getMessage());
+        error_log('Contact emails failed: ' . $e->getMessage());
     }
 
     flash_set('contact_success', [

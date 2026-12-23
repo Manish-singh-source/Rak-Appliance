@@ -14,7 +14,17 @@ $enq = ContactSubmission::find($id);
 if (!$enq) { flash_set('error', 'Enquiry not found.'); redirect(base_url('admin/enquiries/index.php')); }
 
 try {
-    if ($action === 'archive') {
+    if ($action === 'delete') {
+        ContactSubmission::softDelete($id);
+        flash_set('success', 'Enquiry deleted. You can restore it from Deleted.');
+        redirect(base_url('admin/enquiries/index.php'));
+    } elseif ($action === 'restore') {
+        ContactSubmission::restore($id);
+        flash_set('success', 'Enquiry restored.');
+        if (($_POST['return'] ?? '') === 'deleted') {
+            redirect(base_url('admin/enquiries/index.php?deleted=1'));
+        }
+    } elseif ($action === 'archive') {
         ContactSubmission::archive($id);
         flash_set('success', 'Enquiry archived.');
     } elseif ($action === 'unarchive') {

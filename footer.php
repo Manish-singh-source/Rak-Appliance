@@ -19,7 +19,6 @@
               <li><a href="manufacturing.php">Manufacturing</a></li>
               <li><a href="certifications.php">Quality &amp; Certifications</a></li>
               <li><a href="products.php">Products</a></li>
-              <li><a href="enquiry.php">Business Enquiry</a></li>
               <li><a href="register.php">Register</a></li>
             </ul>
           </div>

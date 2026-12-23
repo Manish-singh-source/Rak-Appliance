@@ -19,7 +19,7 @@ $flashSuccess= flash_get('success');
 $flashError  = flash_get('error');
 
 $adminName = $_SESSION['admin_name'] ?? 'Admin';
-$pageTitle = 'Message: ' . $ct['name'];
+$pageTitle = 'Get in Touch: ' . $ct['name'];
 require_once __DIR__ . '/../includes/header.php';
 
 function ct_view_badge(string $status): string {
@@ -31,7 +31,7 @@ function ct_view_badge(string $status): string {
 
 <div class="d-flex align-items-center gap-2 mb-4">
   <a href="index.php" class="btn btn-sm btn-outline-secondary">← Back</a>
-  <h1 class="page-title mb-0 ms-2">Message Detail</h1>
+  <h1 class="page-title mb-0 ms-2">Get in Touch Detail</h1>
 </div>
 
 <?php if ($flashSuccess): ?>
@@ -45,11 +45,23 @@ function ct_view_badge(string $status): string {
 </div>
 <?php endif; ?>
 
+<?php if (!empty($ct['deleted_at'])): ?>
+<div class="alert alert-danger d-flex align-items-center justify-content-between">
+  <span>This message was deleted on <?= date('d M Y, H:i', strtotime($ct['deleted_at'])) ?>. It is hidden from the list.</span>
+  <form method="post" action="update-status.php" class="ms-3">
+    <?= csrf_field() ?>
+    <input type="hidden" name="submission_id" value="<?= (int)$ct['id'] ?>">
+    <input type="hidden" name="action" value="restore">
+    <button type="submit" class="btn btn-sm btn-success">Restore</button>
+  </form>
+</div>
+<?php endif; ?>
+
 <div class="row g-4">
   <div class="col-lg-8">
     <div class="card shadow-sm mb-4">
       <div class="card-header d-flex align-items-center justify-content-between py-3">
-        <span class="fw-semibold">Message Info</span>
+        <span class="fw-semibold">Get in Touch Info</span>
         <div class="d-flex align-items-center gap-2">
           <code class="text-muted small"><?= e($ct['reference_number']) ?></code>
           <span class="badge <?= ct_view_badge($ct['status']) ?>"><?= e($ct['status']) ?></span>
@@ -63,7 +75,7 @@ function ct_view_badge(string $status): string {
           </div>
           <div class="col-sm-6">
             <label class="form-label text-muted small mb-0">Source</label>
-            <div><?= $ct['source'] === 'get_in_touch' ? 'Get in Touch' : 'Contact Form' ?></div>
+            <div>Get in Touch</div>
           </div>
           <div class="col-sm-6">
             <label class="form-label text-muted small mb-0">Email</label>
@@ -168,6 +180,22 @@ function ct_view_badge(string $status): string {
         <?php endif; ?>
       </div>
     </div>
+
+    <!-- Delete -->
+    <?php if (empty($ct['deleted_at'])): ?>
+    <div class="card shadow-sm mb-4">
+      <div class="card-header py-3"><span class="fw-semibold">Delete</span></div>
+      <div class="card-body">
+        <p class="text-muted small mb-2">Hide this message from all lists. You can restore it later from Deleted.</p>
+        <form method="post" action="update-status.php" onsubmit="return confirmAction('Delete this message? You can restore it later from Deleted.')">
+          <?= csrf_field() ?>
+          <input type="hidden" name="submission_id" value="<?= (int)$ct['id'] ?>">
+          <input type="hidden" name="action" value="delete">
+          <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete</button>
+        </form>
+      </div>
+    </div>
+    <?php endif; ?>
 
     <div class="card shadow-sm">
       <div class="card-header py-3"><span class="fw-semibold">Quick Actions</span></div>

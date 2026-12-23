@@ -24,12 +24,22 @@ if (!$reg) {
 }
 
 try {
-    if ($action === 'archive') {
+    if ($action === 'delete') {
+        Registration::softDelete($id);
+        flash_set('success', 'OEM enquiry deleted. You can restore it from Deleted.');
+        redirect(base_url('admin/registrations/index.php'));
+    } elseif ($action === 'restore') {
+        Registration::restore($id);
+        flash_set('success', 'OEM enquiry restored.');
+        if (($_POST['return'] ?? '') === 'deleted') {
+            redirect(base_url('admin/registrations/index.php?deleted=1'));
+        }
+    } elseif ($action === 'archive') {
         Registration::archive($id);
-        flash_set('success', 'Registration archived.');
+        flash_set('success', 'Enquiry archived.');
     } elseif ($action === 'unarchive') {
         Registration::unarchive($id);
-        flash_set('success', 'Registration unarchived.');
+        flash_set('success', 'Enquiry unarchived.');
     } else {
         $status = $_POST['status'] ?? '';
         Registration::updateStatus($id, $status);

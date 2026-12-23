@@ -12,6 +12,7 @@ $dir          = $_GET['dir'] ?? 'desc';
 $page         = max(1, (int)($_GET['page'] ?? 1));
 $perPage      = 20;
 
+$showDeleted = !empty($_GET['deleted']);
 $filters = [
     'search'      => $search,
     'status'      => $statusFilter,
@@ -21,6 +22,7 @@ $filters = [
     'date_from'   => $dateFrom,
     'sort'        => $sort,
     'dir'         => $dir,
+    'deleted'  => !empty($_GET['deleted']) ? 1 : 0,
 ];
 if ($filters['source']) unset($filters['sources']);
 
@@ -33,7 +35,7 @@ $flashSuccess= flash_get('success');
 $flashError  = flash_get('error');
 
 $adminName = $_SESSION['admin_name'] ?? 'Admin';
-$pageTitle = 'Contact Messages';
+$pageTitle = 'Get in Touch';
 require_once __DIR__ . '/../includes/header.php';
 
 function ct_sort(string $label, string $col, string $current, string $dir, array $filters): string {
@@ -52,13 +54,16 @@ function ct_badge(string $status): string {
 
 <div class="page-header d-flex align-items-center justify-content-between mb-4">
   <div>
-    <h1 class="page-title">Contact Messages</h1>
-    <p class="text-muted mb-0">Messages from the contact form and Get in Touch</p>
+    <h1 class="page-title">Get in Touch</h1>
+    <p class="text-muted mb-0">Messages from the contact page and Get in Touch buttons</p>
   </div>
   <div class="d-flex gap-2">
     <a href="?<?= http_build_query(array_merge($filters, ['unread' => 1])) ?>"
        class="btn btn-sm <?= $unreadOnly ? 'btn-warning' : 'btn-outline-warning' ?>">
       Unread Only
+    </a>
+    <a href="<?= $showDeleted ? 'index.php' : '?deleted=1' ?>" class="btn btn-sm <?= $showDeleted ? 'btn-danger' : 'btn-outline-danger' ?>">
+      <?= $showDeleted ? '&larr; Back to list' : 'Deleted' ?>
     </a>
     <a href="export.php?<?= http_build_query(array_filter($filters)) ?>" class="btn btn-outline-secondary btn-sm">
       <i class="bi bi-download me-1"></i> Export CSV
@@ -66,6 +71,9 @@ function ct_badge(string $status): string {
   </div>
 </div>
 
+<?php if ($showDeleted): ?>
+<div class="alert alert-danger py-2 small">Showing deleted records. Use <strong>Restore</strong> to move one back to the list.</div>
+<?php endif; ?>
 <?php if ($flashSuccess): ?>
 <div class="alert alert-success alert-dismissible fade show">
   <?= e($flashSuccess) ?><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -79,6 +87,7 @@ function ct_badge(string $status): string {
 
 <div class="filter-bar mb-4">
   <form method="get" class="row g-2 align-items-end">
+    <?php if ($showDeleted): ?><input type="hidden" name="deleted" value="1"><?php endif; ?>
     <div class="col-12 col-md-4">
       <input type="text" name="search" class="form-control form-control-sm"
              placeholder="Name, email, subject, reference…" value="<?= e($search) ?>">
@@ -94,8 +103,8 @@ function ct_badge(string $status): string {
     <div class="col-6 col-md-2">
       <select name="source" class="form-select form-select-sm">
         <option value="">All Sources</option>
-        <option value="contact_form" <?= $sourceFilter === 'contact_form' ? 'selected' : '' ?>>Contact Form</option>
-        <option value="get_in_touch" <?= $sourceFilter === 'get_in_touch' ? 'selected' : '' ?>>Get in Touch</option>
+        <option value="contact_form" <?= $sourceFilter === 'contact_form' ? 'selected' : '' ?>>Get in Touch (Contact Page)</option>
+        <option value="get_in_touch" <?= $sourceFilter === 'get_in_touch' ? 'selected' : '' ?>>Get in Touch (Button)</option>
       </select>
     </div>
     <div class="col-6 col-md-2">
@@ -112,7 +121,7 @@ function ct_badge(string $status): string {
   <div class="card-body p-0">
     <?php if (empty($contacts)): ?>
     <div class="text-center py-5 text-muted">
-      <i class="bi bi-inbox fs-1 d-block mb-2"></i>No messages found.
+      <i class="bi bi-inbox fs-1 d-block mb-2"></i>No Get in Touch messages found.
     </div>
     <?php else: ?>
     <div class="table-responsive">
@@ -142,12 +151,27 @@ function ct_badge(string $status): string {
             <td class="small"><?= e($ct['subject'] ?: '—') ?></td>
             <td>
               <span class="badge bg-secondary bg-opacity-10 text-secondary border small">
-                <?= $ct['source'] === 'get_in_touch' ? 'Get in Touch' : 'Contact Form' ?>
+                Get in Touch
               </span>
             </td>
             <td><span class="badge <?= ct_badge($ct['status']) ?>"><?= e($ct['status']) ?></span></td>
             <td class="small text-muted"><?= date('d M Y', strtotime($ct['created_at'])) ?></td>
-            <td><a href="view.php?id=<?= (int)$ct['id'] ?>" class="btn btn-sm btn-outline-primary">View</a></td>
+            <td class="text-nowrap">
+              <a href="view.php?id=<?= (int)$ct['id'] ?>" class="btn btn-sm btn-outline-primary">View</a>
+              <form method="post" action="update-status.php" class="d-inline"
+                    <?= $showDeleted ? '' : "onsubmit=\"return confirmAction('Delete this message? You can restore it later from Deleted.')\"" ?>>
+                <?= csrf_field() ?>
+                <input type="hidden" name="submission_id" value="<?= (int)$ct['id'] ?>">
+                <?php if ($showDeleted): ?>
+                <input type="hidden" name="action" value="restore">
+                <input type="hidden" name="return" value="deleted">
+                <button type="submit" class="btn btn-sm btn-outline-success">Restore</button>
+                <?php else: ?>
+                <input type="hidden" name="action" value="delete">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                <?php endif; ?>
+              </form>
+            </td>
           </tr>
           <?php endforeach; ?>
         </tbody>

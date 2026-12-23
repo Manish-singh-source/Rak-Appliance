@@ -14,23 +14,17 @@ function sidebar_active(string ...$patterns): string {
 try {
     $pdo = Database::getInstance();
 
-    $newEnq = (int) $pdo->query(
-        "SELECT COUNT(*) FROM contact_submissions
-         WHERE source = 'business_enquiry'
-           AND status = 'New' AND archived_at IS NULL"
-    )->fetchColumn();
-
     $newReg = (int) $pdo->query(
-        "SELECT COUNT(*) FROM registrations WHERE status = 'New' AND archived_at IS NULL"
+        "SELECT COUNT(*) FROM registrations WHERE status = 'New' AND archived_at IS NULL AND deleted_at IS NULL"
     )->fetchColumn();
 
     $unreadMsg = (int) $pdo->query(
         "SELECT COUNT(*) FROM contact_submissions
          WHERE source IN ('contact_form','get_in_touch')
-           AND read_at IS NULL AND archived_at IS NULL"
+           AND read_at IS NULL AND archived_at IS NULL AND deleted_at IS NULL"
     )->fetchColumn();
 } catch (\Throwable $e) {
-    $newEnq = $newReg = $unreadMsg = 0;
+    $newReg = $unreadMsg = 0;
 }
 ?>
 
@@ -59,24 +53,13 @@ try {
 
     <span class="sidebar-label">Submissions</span>
 
-    <a href="<?= e(base_url('admin/enquiries/index.php')) ?>"
-       class="sidebar-item <?= sidebar_active('/admin/enquiries') ?>">
-      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-      </svg>
-      Business Enquiries
-      <?php if ($newEnq > 0): ?>
-        <span class="sidebar-badge"><?= $newEnq > 99 ? '99+' : $newEnq ?></span>
-      <?php endif; ?>
-    </a>
-
     <a href="<?= e(base_url('admin/registrations/index.php')) ?>"
        class="sidebar-item <?= sidebar_active('/admin/registrations') ?>">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
         <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
       </svg>
-      Vendor Registrations
+      OEM Enquiries
       <?php if ($newReg > 0): ?>
         <span class="sidebar-badge"><?= $newReg > 99 ? '99+' : $newReg ?></span>
       <?php endif; ?>
@@ -87,7 +70,7 @@ try {
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
         <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
       </svg>
-      Contact Messages
+      Get in Touch
       <?php if ($unreadMsg > 0): ?>
         <span class="sidebar-badge"><?= $unreadMsg > 99 ? '99+' : $unreadMsg ?></span>
       <?php endif; ?>

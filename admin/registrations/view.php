@@ -19,7 +19,7 @@ $flashSuccess = flash_get('success');
 $flashError   = flash_get('error');
 
 $adminName = $_SESSION['admin_name'] ?? 'Admin';
-$pageTitle = 'Vendor Registration: ' . $reg['full_name'];
+$pageTitle = 'OEM Enquiry: ' . $reg['full_name'];
 require_once __DIR__ . '/../includes/header.php';
 
 function reg_badge(string $status): string {
@@ -35,8 +35,8 @@ function reg_badge(string $status): string {
 ?>
 
 <div class="d-flex align-items-center gap-2 mb-4">
-  <a href="index.php" class="btn btn-sm btn-outline-secondary">← Back</a>
-  <h1 class="page-title mb-0 ms-2">Vendor Registration Detail</h1>
+  <a href="index.php" class="btn btn-sm btn-outline-secondary">← Back</a>
+  <h1 class="page-title mb-0 ms-2">OEM Enquiry Detail</h1>
 </div>
 
 <?php if ($flashSuccess): ?>
@@ -50,12 +50,24 @@ function reg_badge(string $status): string {
 </div>
 <?php endif; ?>
 
+<?php if (!empty($reg['deleted_at'])): ?>
+<div class="alert alert-danger d-flex align-items-center justify-content-between">
+  <span>This OEM enquiry was deleted on <?= date('d M Y, H:i', strtotime($reg['deleted_at'])) ?>. It is hidden from the list.</span>
+  <form method="post" action="update-status.php" class="ms-3">
+    <?= csrf_field() ?>
+    <input type="hidden" name="registration_id" value="<?= (int)$reg['id'] ?>">
+    <input type="hidden" name="action" value="restore">
+    <button type="submit" class="btn btn-sm btn-success">Restore</button>
+  </form>
+</div>
+<?php endif; ?>
+
 <div class="row g-4">
   <!-- Left: Details -->
   <div class="col-lg-8">
     <div class="card shadow-sm mb-4">
       <div class="card-header d-flex align-items-center justify-content-between py-3">
-        <span class="fw-semibold">Vendor Registration Info</span>
+        <span class="fw-semibold">OEM Enquiry Info</span>
         <div class="d-flex align-items-center gap-2">
           <code class="text-muted small"><?= e($reg['reference_number']) ?></code>
           <span class="badge <?= reg_badge($reg['status']) ?> ms-1"><?= e($reg['status']) ?></span>
@@ -79,15 +91,11 @@ function reg_badge(string $status): string {
             <label class="form-label text-muted small mb-0">Mobile</label>
             <div><a href="tel:<?= e($reg['mobile']) ?>"><?= e($reg['mobile']) ?></a></div>
           </div>
-          <div class="col-sm-4">
+          <div class="col-sm-6">
             <label class="form-label text-muted small mb-0">Product Interest</label>
             <div><?= e($reg['product']) ?></div>
           </div>
-          <div class="col-sm-4">
-            <label class="form-label text-muted small mb-0">Purchase Type</label>
-            <div><span class="badge bg-light text-dark border"><?= e($reg['purchase_type']) ?></span></div>
-          </div>
-          <div class="col-sm-4">
+          <div class="col-sm-6">
             <label class="form-label text-muted small mb-0">Quantity</label>
             <div><?= e((string)($reg['quantity'] ?: '—')) ?></div>
           </div>
@@ -189,7 +197,7 @@ function reg_badge(string $status): string {
         </form>
         <?php else: ?>
         <p class="text-muted small mb-2">Remove from active list without deleting.</p>
-        <form method="post" action="update-status.php" onsubmit="return confirmAction('Archive this registration?')">
+        <form method="post" action="update-status.php" onsubmit="return confirmAction('Archive this enquiry?')">
           <?= csrf_field() ?>
           <input type="hidden" name="registration_id" value="<?= (int)$reg['id'] ?>">
           <input type="hidden" name="action" value="archive">
@@ -200,10 +208,26 @@ function reg_badge(string $status): string {
     </div>
 
     <!-- Quick links -->
+    <!-- Delete -->
+    <?php if (empty($reg['deleted_at'])): ?>
+    <div class="card shadow-sm mb-4">
+      <div class="card-header py-3"><span class="fw-semibold">Delete</span></div>
+      <div class="card-body">
+        <p class="text-muted small mb-2">Hide this OEM enquiry from all lists. You can restore it later from Deleted.</p>
+        <form method="post" action="update-status.php" onsubmit="return confirmAction('Delete this OEM enquiry? You can restore it later from Deleted.')">
+          <?= csrf_field() ?>
+          <input type="hidden" name="registration_id" value="<?= (int)$reg['id'] ?>">
+          <input type="hidden" name="action" value="delete">
+          <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete</button>
+        </form>
+      </div>
+    </div>
+    <?php endif; ?>
+
     <div class="card shadow-sm">
       <div class="card-header py-3"><span class="fw-semibold">Quick Actions</span></div>
       <div class="card-body d-grid gap-2">
-        <a href="mailto:<?= e($reg['email']) ?>?subject=Re: Registration <?= e($reg['reference_number']) ?>"
+        <a href="mailto:<?= e($reg['email']) ?>?subject=Re: OEM Enquiry <?= e($reg['reference_number']) ?>"
            class="btn btn-sm btn-outline-primary">
           Email Registrant
         </a>

@@ -83,12 +83,11 @@ try {
         'idempotency_key' => $idempotencyKey,
     ]);
 
-    // Queue email notification (non-blocking)
+    // Thank-you email to the client + notification to admin (never blocks the form)
     try {
-        $mail = new MailService();
-        $mail->notifyNewRegistration($result['id']);
+        (new MailService())->registrationSubmitted($result['id']);
     } catch (\Throwable $e) {
-        error_log('Registration email notification failed: ' . $e->getMessage());
+        error_log('Registration emails failed: ' . $e->getMessage());
     }
 
     flash_set('reg_success', [

@@ -11,6 +11,7 @@ $dir          = $_GET['dir'] ?? 'desc';
 $page         = max(1, (int)($_GET['page'] ?? 1));
 $perPage      = 20;
 
+$showDeleted = !empty($_GET['deleted']);
 $filters = [
     'search'   => $search,
     'status'   => $statusFilter,
@@ -18,6 +19,7 @@ $filters = [
     'date_from'=> $dateFrom,
     'sort'     => $sort,
     'dir'      => $dir,
+    'deleted'  => !empty($_GET['deleted']) ? 1 : 0,
 ];
 
 $result    = ContactSubmission::list($filters, $page, $perPage);
@@ -57,11 +59,19 @@ function enq_badge(string $status): string {
     <h1 class="page-title">Business Enquiries</h1>
     <p class="text-muted mb-0">Business enquiries from the website enquiry form</p>
   </div>
-  <a href="export.php?<?= http_build_query(array_filter($filters)) ?>" class="btn btn-outline-secondary btn-sm">
-    <i class="bi bi-download me-1"></i> Export CSV
-  </a>
+  <div class="d-flex gap-2">
+    <a href="<?= $showDeleted ? 'index.php' : '?deleted=1' ?>" class="btn btn-sm <?= $showDeleted ? 'btn-danger' : 'btn-outline-danger' ?>">
+      <?= $showDeleted ? '&larr; Back to list' : 'Deleted' ?>
+    </a>
+    <a href="export.php?<?= http_build_query(array_filter($filters)) ?>" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-download me-1"></i> Export CSV
+    </a>
+  </div>
 </div>
 
+<?php if ($showDeleted): ?>
+<div class="alert alert-danger py-2 small">Showing deleted records. Use <strong>Restore</strong> to move one back to the list.</div>
+<?php endif; ?>
 <?php if ($flashSuccess): ?>
 <div class="alert alert-success alert-dismissible fade show">
   <?= e($flashSuccess) ?><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -75,6 +85,7 @@ function enq_badge(string $status): string {
 
 <div class="filter-bar mb-4">
   <form method="get" class="row g-2 align-items-end">
+    <?php if ($showDeleted): ?><input type="hidden" name="deleted" value="1"><?php endif; ?>
     <div class="col-12 col-md-4">
       <input type="text" name="search" class="form-control form-control-sm"
              placeholder="Name, email, reference…" value="<?= e($search) ?>">
@@ -129,7 +140,22 @@ function enq_badge(string $status): string {
             <td class="small"><?= e($enq['product_interest'] ?: '—') ?></td>
             <td><span class="badge <?= enq_badge($enq['status']) ?>"><?= e($enq['status']) ?></span></td>
             <td class="small text-muted"><?= date('d M Y', strtotime($enq['created_at'])) ?></td>
-            <td><a href="view.php?id=<?= (int)$enq['id'] ?>" class="btn btn-sm btn-outline-primary">View</a></td>
+            <td class="text-nowrap">
+              <a href="view.php?id=<?= (int)$enq['id'] ?>" class="btn btn-sm btn-outline-primary">View</a>
+              <form method="post" action="update-status.php" class="d-inline"
+                    <?= $showDeleted ? '' : "onsubmit=\"return confirmAction('Delete this enquiry? You can restore it later from Deleted.')\"" ?>>
+                <?= csrf_field() ?>
+                <input type="hidden" name="submission_id" value="<?= (int)$enq['id'] ?>">
+                <?php if ($showDeleted): ?>
+                <input type="hidden" name="action" value="restore">
+                <input type="hidden" name="return" value="deleted">
+                <button type="submit" class="btn btn-sm btn-outline-success">Restore</button>
+                <?php else: ?>
+                <input type="hidden" name="action" value="delete">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                <?php endif; ?>
+              </form>
+            </td>
           </tr>
           <?php endforeach; ?>
         </tbody>

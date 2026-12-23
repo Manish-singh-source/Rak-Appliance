@@ -4,7 +4,10 @@
 
 return [
     'name'     => 'RAK Appliances',
-    'base_url' => 'https://healthy-palegoldenrod-woodcock-76.hostingersite.com/',   // No trailing slash. Override on production.
+    // Local XAMPP uses localhost; anywhere else uses the live site address.
+    'base_url' => in_array(strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]), ['localhost', '127.0.0.1'], true)
+        ? 'http://localhost/Rak-Appliance'
+        : 'https://healthy-palegoldenrod-woodcock-76.hostingersite.com',
     'timezone' => 'Asia/Kolkata',
     'env'      => 'development',              // 'development' | 'production'
 
@@ -19,7 +22,7 @@ return [
     'purchase_types_enquiry' => ['Wholesale', 'Retail', 'OEM / White-Label', 'Distribution Partner', 'Other'],
 
     // ── Registration product options ───────────────────────────
-    'products' => ['Mixer Grinder', 'Mixer Motor', 'Home Appliances', 'Other'],
+    'products' => ['Mixer Grinder', 'Mixer Motor', 'Other'],
 
     // ── Registration purchase types ────────────────────────────
     'purchase_types' => ['Personal', 'Wholesale', 'Retail'],

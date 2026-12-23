@@ -88,7 +88,7 @@ class Registration
 
         $stmt = $db->prepare(
             "SELECT id, reference_number, full_name, company_name, mobile, email,
-                    state, city, product, quantity, purchase_type, status, archived_at, created_at
+                    state, city, product, quantity, purchase_type, status, archived_at, deleted_at, created_at
              FROM registrations $where
              ORDER BY $sort $dir
              LIMIT ? OFFSET ?"
@@ -154,6 +154,20 @@ class Registration
                     ->execute([$id]);
     }
 
+    // ── Soft delete ───────────────────────────────────────────
+
+    public static function softDelete(int $id): void
+    {
+        static::db()->prepare('UPDATE registrations SET deleted_at = NOW() WHERE id = ?')
+                    ->execute([$id]);
+    }
+
+    public static function restore(int $id): void
+    {
+        static::db()->prepare('UPDATE registrations SET deleted_at = NULL WHERE id = ?')
+                    ->execute([$id]);
+    }
+
     // ── CSV export ────────────────────────────────────────────
     // Caller must call csv_send_headers() before calling this.
 
@@ -196,11 +210,15 @@ class Registration
         $conditions = [];
         $params     = [];
 
-        // By default, exclude archived unless explicitly included
-        if (empty($filters['include_archived'])) {
-            $conditions[] = 'archived_at IS NULL';
+        // Deleted records only appear in the "Deleted" view
+        if (!empty($filters['deleted'])) {
+            $conditions[] = 'deleted_at IS NOT NULL';
+        } else {
+            $conditions[] = 'deleted_at IS NULL';
+            if (empty($filters['include_archived'])) {
+                $conditions[] = 'archived_at IS NULL';
+            }
         }
-
         if (!empty($filters['ids'])) {
             $placeholders = implode(',', array_fill(0, count($filters['ids']), '?'));
             $conditions[] = "id IN ($placeholders)";

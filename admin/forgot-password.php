@@ -23,9 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($token !== null) {
             // Queue/send reset email via MailService
             try {
-                require_once __DIR__ . '/../classes/MailService.php';
-                $mail = new MailService();
-                $mail->sendPasswordReset($email, $token);
+                (new MailService())->sendPasswordReset($email, $token);
             } catch (\Throwable $e) {
                 error_log('Password reset email failed: ' . $e->getMessage());
             }

@@ -79,6 +79,7 @@ CREATE TABLE IF NOT EXISTS `registrations` (
     `status`           ENUM('New','Contacted','In Progress','Closed','Spam') NOT NULL DEFAULT 'New',
     `idempotency_key`  VARCHAR(64)  NULL,
     `archived_at`      DATETIME     NULL,
+    `deleted_at`       DATETIME     NULL,
     `created_at`       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at`       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
@@ -90,7 +91,8 @@ CREATE TABLE IF NOT EXISTS `registrations` (
     KEY `idx_reg_product` (`product`),
     KEY `idx_reg_purchase_type` (`purchase_type`),
     KEY `idx_reg_created_at` (`created_at`),
-    KEY `idx_reg_archived_at` (`archived_at`)
+    KEY `idx_reg_archived_at` (`archived_at`),
+    KEY `idx_registrations_deleted_at` (`deleted_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ─────────────────────────────────────────────────────────────
@@ -110,6 +112,7 @@ CREATE TABLE IF NOT EXISTS `contact_submissions` (
     `read_at`          DATETIME     NULL,
     `idempotency_key`  VARCHAR(64)  NULL,
     `archived_at`      DATETIME     NULL,
+    `deleted_at`       DATETIME     NULL,
     `created_at`       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at`       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
@@ -121,7 +124,8 @@ CREATE TABLE IF NOT EXISTS `contact_submissions` (
     KEY `idx_cs_product_interest` (`product_interest`),
     KEY `idx_cs_created_at` (`created_at`),
     KEY `idx_cs_read_at` (`read_at`),
-    KEY `idx_cs_archived_at` (`archived_at`)
+    KEY `idx_cs_archived_at` (`archived_at`),
+    KEY `idx_contact_submissions_deleted_at` (`deleted_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ─────────────────────────────────────────────────────────────

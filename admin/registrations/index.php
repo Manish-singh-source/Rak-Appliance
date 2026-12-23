@@ -6,7 +6,6 @@ require_once __DIR__ . '/../../admin/includes/auth-check.php';
 $search         = trim($_GET['search'] ?? '');
 $statusFilter   = $_GET['status'] ?? '';
 $productFilter  = $_GET['product'] ?? '';
-$purchaseFilter = $_GET['purchase_type'] ?? '';
 $stateFilter    = $_GET['state'] ?? '';
 $dateFrom       = $_GET['date_from'] ?? '';
 $sort           = $_GET['sort'] ?? 'created_at';
@@ -14,15 +13,16 @@ $dir            = $_GET['dir'] ?? 'desc';
 $page           = max(1, (int)($_GET['page'] ?? 1));
 $perPage        = 20;
 
+$showDeleted = !empty($_GET['deleted']);
 $filters = [
     'search'        => $search,
     'status'        => $statusFilter,
     'product'       => $productFilter,
-    'purchase_type' => $purchaseFilter,
     'state'         => $stateFilter,
     'date_from'     => $dateFrom,
     'sort'          => $sort,
     'dir'           => $dir,
+    'deleted'  => !empty($_GET['deleted']) ? 1 : 0,
 ];
 
 $result        = Registration::list($filters, $page, $perPage);
@@ -31,13 +31,12 @@ $pagination    = $result['pagination'];
 
 $statuses      = Registration::statuses();
 $products      = app_config()['products'];
-$purchaseTypes = app_config()['purchase_types'];
 
 $flashSuccess  = flash_get('success');
 $flashError    = flash_get('error');
 
 $adminName = $_SESSION['admin_name'] ?? 'Admin';
-$pageTitle = 'Vendor Registrations';
+$pageTitle = 'OEM Enquiries';
 require_once __DIR__ . '/../includes/header.php';
 
 function sort_link(string $label, string $col, string $current, string $dir, array $filters): string {
@@ -61,14 +60,22 @@ function status_badge_class(string $status): string {
 
 <div class="page-header d-flex align-items-center justify-content-between mb-4">
   <div>
-    <h1 class="page-title">Vendor Registrations</h1>
-    <p class="text-muted mb-0">Manage dealer/distributor vendor requests</p>
+    <h1 class="page-title">OEM Enquiries</h1>
+    <p class="text-muted mb-0">Manage OEM enquiries</p>
   </div>
-  <a href="export.php?<?= http_build_query(array_filter($filters)) ?>" class="btn btn-outline-secondary btn-sm">
-    <i class="bi bi-download me-1"></i> Export CSV
-  </a>
+  <div class="d-flex gap-2">
+    <a href="<?= $showDeleted ? 'index.php' : '?deleted=1' ?>" class="btn btn-sm <?= $showDeleted ? 'btn-danger' : 'btn-outline-danger' ?>">
+      <?= $showDeleted ? '&larr; Back to list' : 'Deleted' ?>
+    </a>
+    <a href="export.php?<?= http_build_query(array_filter($filters)) ?>" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-download me-1"></i> Export CSV
+    </a>
+  </div>
 </div>
 
+<?php if ($showDeleted): ?>
+<div class="alert alert-danger py-2 small">Showing deleted records. Use <strong>Restore</strong> to move one back to the list.</div>
+<?php endif; ?>
 <?php if ($flashSuccess): ?>
 <div class="alert alert-success alert-dismissible fade show">
   <?= e($flashSuccess) ?><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -83,7 +90,8 @@ function status_badge_class(string $status): string {
 <!-- Filter bar -->
 <div class="filter-bar mb-4">
   <form method="get" class="row g-2 align-items-end">
-    <div class="col-12 col-md-3">
+    <?php if ($showDeleted): ?><input type="hidden" name="deleted" value="1"><?php endif; ?>
+    <div class="col-12 col-md-5">
       <input type="text" name="search" class="form-control form-control-sm"
              placeholder="Name, company, email, ref…" value="<?= e($search) ?>">
     </div>
@@ -106,14 +114,6 @@ function status_badge_class(string $status): string {
       </select>
     </div>
     <div class="col-6 col-md-2">
-      <select name="purchase_type" class="form-select form-select-sm">
-        <option value="">All Types</option>
-        <?php foreach ($purchaseTypes as $pt): ?>
-        <option value="<?= e($pt) ?>" <?= $purchaseFilter === $pt ? 'selected' : '' ?>><?= e($pt) ?></option>
-        <?php endforeach; ?>
-      </select>
-    </div>
-    <div class="col-6 col-md-2">
       <input type="date" name="date_from" class="form-control form-control-sm"
              value="<?= e($dateFrom) ?>" title="Date">
     </div>
@@ -130,7 +130,7 @@ function status_badge_class(string $status): string {
     <?php if (empty($registrations)): ?>
     <div class="text-center py-5 text-muted">
       <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-      No registrations found.
+      No OEM enquiries found.
     </div>
     <?php else: ?>
     <div class="table-responsive">
@@ -166,8 +166,21 @@ function status_badge_class(string $status): string {
               </span>
             </td>
             <td class="small text-muted"><?= date('d M Y', strtotime($reg['created_at'])) ?></td>
-            <td>
+            <td class="text-nowrap">
               <a href="view.php?id=<?= (int)$reg['id'] ?>" class="btn btn-sm btn-outline-primary">View</a>
+              <form method="post" action="update-status.php" class="d-inline"
+                    <?= $showDeleted ? '' : "onsubmit=\"return confirmAction('Delete this OEM enquiry? You can restore it later from Deleted.')\"" ?>>
+                <?= csrf_field() ?>
+                <input type="hidden" name="registration_id" value="<?= (int)$reg['id'] ?>">
+                <?php if ($showDeleted): ?>
+                <input type="hidden" name="action" value="restore">
+                <input type="hidden" name="return" value="deleted">
+                <button type="submit" class="btn btn-sm btn-outline-success">Restore</button>
+                <?php else: ?>
+                <input type="hidden" name="action" value="delete">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                <?php endif; ?>
+              </form>
             </td>
           </tr>
           <?php endforeach; ?>
@@ -179,7 +192,7 @@ function status_badge_class(string $status): string {
     <?php if ($pagination['total_pages'] > 1): ?>
     <div class="d-flex align-items-center justify-content-between px-3 py-2 border-top">
       <div class="text-muted small">
-        Showing <?= $pagination['from'] ?>â€“<?= $pagination['to'] ?> of <?= $pagination['total'] ?> registrations
+        Showing <?= $pagination['from'] ?>â€“<?= $pagination['to'] ?> of <?= $pagination['total'] ?> enquiries
       </div>
       <nav>
         <ul class="pagination pagination-sm mb-0">

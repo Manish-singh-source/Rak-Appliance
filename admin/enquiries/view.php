@@ -33,7 +33,7 @@ function source_full(string $source): string {
     return match($source) {
         'business_enquiry' => 'Business Enquiry',
         'get_in_touch'     => 'Get in Touch',
-        'contact_form'     => 'Let\'s Talk',
+        'contact_form'     => 'Get in Touch',
         default            => ucfirst($source),
     };
 }
@@ -52,6 +52,18 @@ function source_full(string $source): string {
 <?php if ($flashError): ?>
 <div class="alert alert-danger alert-dismissible fade show">
   <?= e($flashError) ?><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+<?php endif; ?>
+
+<?php if (!empty($enq['deleted_at'])): ?>
+<div class="alert alert-danger d-flex align-items-center justify-content-between">
+  <span>This enquiry was deleted on <?= date('d M Y, H:i', strtotime($enq['deleted_at'])) ?>. It is hidden from the list.</span>
+  <form method="post" action="update-status.php" class="ms-3">
+    <?= csrf_field() ?>
+    <input type="hidden" name="submission_id" value="<?= (int)$enq['id'] ?>">
+    <input type="hidden" name="action" value="restore">
+    <button type="submit" class="btn btn-sm btn-success">Restore</button>
+  </form>
 </div>
 <?php endif; ?>
 
@@ -179,6 +191,22 @@ function source_full(string $source): string {
         <?php endif; ?>
       </div>
     </div>
+
+    <!-- Delete -->
+    <?php if (empty($enq['deleted_at'])): ?>
+    <div class="card shadow-sm mb-4">
+      <div class="card-header py-3"><span class="fw-semibold">Delete</span></div>
+      <div class="card-body">
+        <p class="text-muted small mb-2">Hide this enquiry from all lists. You can restore it later from Deleted.</p>
+        <form method="post" action="update-status.php" onsubmit="return confirmAction('Delete this enquiry? You can restore it later from Deleted.')">
+          <?= csrf_field() ?>
+          <input type="hidden" name="submission_id" value="<?= (int)$enq['id'] ?>">
+          <input type="hidden" name="action" value="delete">
+          <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete</button>
+        </form>
+      </div>
+    </div>
+    <?php endif; ?>
 
     <div class="card shadow-sm">
       <div class="card-header py-3"><span class="fw-semibold">Quick Actions</span></div>

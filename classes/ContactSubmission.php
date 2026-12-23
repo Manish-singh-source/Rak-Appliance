@@ -90,7 +90,7 @@ class ContactSubmission
 
         $stmt = $db->prepare(
             "SELECT id, reference_number, name, email, phone, subject, source,
-                    product_interest, status, read_at, archived_at, created_at
+                    product_interest, status, read_at, archived_at, deleted_at, created_at
              FROM contact_submissions $where
              ORDER BY $sort $dir
              LIMIT ? OFFSET ?"
@@ -165,6 +165,20 @@ class ContactSubmission
                     ->execute([$id]);
     }
 
+    // ── Soft delete ───────────────────────────────────────────
+
+    public static function softDelete(int $id): void
+    {
+        static::db()->prepare('UPDATE contact_submissions SET deleted_at = NOW() WHERE id = ?')
+                    ->execute([$id]);
+    }
+
+    public static function restore(int $id): void
+    {
+        static::db()->prepare('UPDATE contact_submissions SET deleted_at = NULL WHERE id = ?')
+                    ->execute([$id]);
+    }
+
     // ── CSV export ────────────────────────────────────────────
     // Caller must call csv_send_headers() before calling this.
 
@@ -207,10 +221,15 @@ class ContactSubmission
         $conditions = [];
         $params     = [];
 
-        if (empty($filters['include_archived'])) {
-            $conditions[] = 'archived_at IS NULL';
+        // Deleted records only appear in the "Deleted" view
+        if (!empty($filters['deleted'])) {
+            $conditions[] = 'deleted_at IS NOT NULL';
+        } else {
+            $conditions[] = 'deleted_at IS NULL';
+            if (empty($filters['include_archived'])) {
+                $conditions[] = 'archived_at IS NULL';
+            }
         }
-
         if (!empty($filters['ids'])) {
             $placeholders = implode(',', array_fill(0, count($filters['ids']), '?'));
             $conditions[] = "id IN ($placeholders)";

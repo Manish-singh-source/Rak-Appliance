@@ -17,7 +17,7 @@ $filters = [
 ];
 if ($filters['source']) unset($filters['sources']);
 
-$filename = 'contact_messages_' . date('Ymd_His') . '.csv';
+$filename = 'get_in_touch_' . date('Ymd_His') . '.csv';
 csv_send_headers($filename);
 ContactSubmission::exportCsv($filters);
 exit;

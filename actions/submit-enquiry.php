@@ -92,11 +92,11 @@ try {
         'idempotency_key'  => $idempotencyKey,
     ]);
 
+    // Thank-you email to the client + notification to admin (never blocks the form)
     try {
-        $mail = new MailService();
-        $mail->notifyNewContact($result['id']);
+        (new MailService())->contactSubmitted($result['id']);
     } catch (\Throwable $e) {
-        error_log('Enquiry email notification failed: ' . $e->getMessage());
+        error_log('Enquiry emails failed: ' . $e->getMessage());
     }
 
     flash_set('enquiry_success', [

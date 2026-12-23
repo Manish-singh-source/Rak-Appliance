@@ -1113,7 +1113,7 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="enquiry.php"
+                                <a href="contact.php?source=get_in_touch"
                                    class="motor-arrow"
                                    aria-label="Enquire about 750W Copper Motor">
                                     →
@@ -1160,7 +1160,7 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="enquiry.php"
+                                <a href="contact.php?source=get_in_touch"
                                    class="motor-arrow"
                                    aria-label="Enquire about Bullet Hybrid Motor">
                                     →
@@ -1209,7 +1209,7 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="enquiry.php"
+                                <a href="contact.php?source=get_in_touch"
                                    class="motor-arrow"
                                    aria-label="Enquire about Eco Hanging Motor">
                                     →
@@ -1258,7 +1258,7 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="enquiry.php"
+                                <a href="contact.php?source=get_in_touch"
                                    class="motor-arrow"
                                    aria-label="Enquire about Hanging Motor">
                                     →
@@ -1305,7 +1305,7 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="enquiry.php"
+                                <a href="contact.php?source=get_in_touch"
                                    class="motor-arrow"
                                    aria-label="Enquire about 750W Hybrid Motor">
                                     →
@@ -1352,7 +1352,7 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="enquiry.php"
+                                <a href="contact.php?source=get_in_touch"
                                    class="motor-arrow"
                                    aria-label="Enquire about Bullet Motor with Fan">
                                     →
@@ -1399,7 +1399,7 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="enquiry.php"
+                                <a href="contact.php?source=get_in_touch"
                                    class="motor-arrow"
                                    aria-label="Enquire about 1000W Copper Motor">
                                     →
@@ -1446,7 +1446,7 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="enquiry.php"
+                                <a href="contact.php?source=get_in_touch"
                                    class="motor-arrow"
                                    aria-label="Enquire about Bullet Motor Copper">
                                     →
@@ -1493,7 +1493,7 @@
 
                                 <span>Appliance Motor</span>
 
-                                <a href="enquiry.php"
+                                <a href="contact.php?source=get_in_touch"
                                    class="motor-arrow"
                                    aria-label="Enquire about 800W Copper Motor">
                                     →

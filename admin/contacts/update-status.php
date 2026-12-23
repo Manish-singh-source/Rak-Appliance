@@ -14,7 +14,17 @@ $ct = ContactSubmission::find($id);
 if (!$ct) { flash_set('error', 'Message not found.'); redirect(base_url('admin/contacts/index.php')); }
 
 try {
-    if ($action === 'archive') {
+    if ($action === 'delete') {
+        ContactSubmission::softDelete($id);
+        flash_set('success', 'Message deleted. You can restore it from Deleted.');
+        redirect(base_url('admin/contacts/index.php'));
+    } elseif ($action === 'restore') {
+        ContactSubmission::restore($id);
+        flash_set('success', 'Message restored.');
+        if (($_POST['return'] ?? '') === 'deleted') {
+            redirect(base_url('admin/contacts/index.php?deleted=1'));
+        }
+    } elseif ($action === 'archive') {
         ContactSubmission::archive($id);
         flash_set('success', 'Message archived.');
     } elseif ($action === 'unarchive') {
