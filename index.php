@@ -155,11 +155,11 @@
         <h4>Mixer Grinder</h4>
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
-        <div class="product-img"><img src="assets/myimage/2mixer.png" alt="Mixer Grinder"></div>
+        <div class="product-img"><img src="assets/myimage/mixer%20home.png" alt="Red Mixer Grinder"></div>
         <h4>Mixer Grinder</h4>
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
-        <div class="product-img"><img src="assets/myimage/3mixer.png" alt="Mixer Grinder"></div>
+        <div class="product-img"><img src="assets/myimage/mixer%20home%202.png" alt="Black Mixer Grinder"></div>
         <h4>Mixer Grinder</h4>
       </a>
       <a href="manufacturing.php" class="product-card" data-cat="motor">
