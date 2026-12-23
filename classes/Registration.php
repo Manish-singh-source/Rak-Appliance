@@ -54,7 +54,7 @@ class Registration
                 $data['address'],
                 $data['product'],
                 (int)$data['quantity'],
-                $data['purchase_type'],
+                ($data['purchase_type'] ?? '') ?: null,
                 $data['message'] ?: null,
                 'New',
                 $key ?: null,

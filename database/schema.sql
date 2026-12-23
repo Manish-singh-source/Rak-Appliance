@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS `registrations` (
     `address`          TEXT         NOT NULL,
     `product`          ENUM('Mixer Grinder','Mixer Motor','Home Appliances','Other') NOT NULL,
     `quantity`         INT UNSIGNED NOT NULL,
-    `purchase_type`    ENUM('Personal','Wholesale','Retail') NOT NULL,
+    `purchase_type`    ENUM('Personal','Wholesale','Retail') NULL DEFAULT NULL,
     `message`          TEXT         NULL,
     `status`           ENUM('New','Contacted','In Progress','Closed','Spam') NOT NULL DEFAULT 'New',
     `idempotency_key`  VARCHAR(64)  NULL,

@@ -47,8 +47,6 @@ $v = (new Validator($_POST))
     ->inList('product', 'Product', $cfg['products'])
     ->required('quantity', 'Quantity Required')
     ->positiveInt('quantity', 'Quantity Required')
-    ->required('purchase_type', 'Purchase Type')
-    ->inList('purchase_type', 'Purchase Type', $cfg['purchase_types'])
     ->maxLength('message', 'Message', 2000);
 
 if (!$v->passes()) {
@@ -67,6 +65,9 @@ if ($idempotencyKey === '' || strlen($idempotencyKey) !== 32) {
     $idempotencyKey = generate_idempotency_key();
 }
 
+// Make sure the database accepts an enquiry without Purchase Type
+SchemaUpgrade::run();
+
 try {
     $result = Registration::create([
         'full_name'       => $v->value('full_name'),
@@ -78,7 +79,6 @@ try {
         'address'         => $v->value('address'),
         'product'         => $v->value('product'),
         'quantity'        => $v->intValue('quantity'),
-        'purchase_type'   => $v->value('purchase_type'),
         'message'         => $v->value('message'),
         'idempotency_key' => $idempotencyKey,
     ]);

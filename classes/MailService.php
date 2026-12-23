@@ -84,7 +84,6 @@ class MailService
             'Email'         => $reg['email'],
             'Mobile'        => $reg['mobile'],
             'Product'       => $reg['product'] ?? '',
-            'Purchase type' => $reg['purchase_type'] ?? '',
             'Quantity'      => (string)($reg['quantity'] ?? ''),
             'Location'      => $location,
         ];

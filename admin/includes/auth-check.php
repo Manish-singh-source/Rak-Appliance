@@ -5,8 +5,8 @@ require_once __DIR__ . '/../../includes/init.php';
 
 $auth = Auth::instance();
 
-// Add the deleted_at column if this database does not have it yet
-SoftDelete::ensureSchema();
+// Bring the database up to date (adds missing columns, etc.)
+SchemaUpgrade::run();
 
 if (!$auth->check()) {
     // Store intended URL so we can redirect after login

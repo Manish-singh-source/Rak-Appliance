@@ -141,7 +141,6 @@ function status_badge_class(string $status): string {
             <th><?= sort_link('Name', 'full_name', $sort, $dir, $filters) ?></th>
             <th>Company</th>
             <th>Product</th>
-            <th>Type</th>
             <th>State</th>
             <th>Status</th>
             <th><?= sort_link('Date', 'created_at', $sort, $dir, $filters) ?></th>
@@ -158,7 +157,6 @@ function status_badge_class(string $status): string {
             </td>
             <td><?= e($reg['company_name'] ?: '—') ?></td>
             <td><span class="small"><?= e($reg['product']) ?></span></td>
-            <td><span class="badge bg-light text-dark border"><?= e($reg['purchase_type']) ?></span></td>
             <td><?= e($reg['state'] ?: '—') ?></td>
             <td>
               <span class="badge <?= status_badge_class($reg['status']) ?>">
