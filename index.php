@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=31">
+  <link rel="stylesheet" href="assets/css/style.css?v=34">
   <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body>
@@ -21,6 +21,29 @@
 
     <!-- Hero video: m1 plays first, then m2, then loops back -->
     <video class="hero-video" id="heroVideo" src="assets/myimage/m1.mp4" muted playsinline webkit-playsinline autoplay preload="auto" aria-hidden="true"></video>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <h1>Built to Perform,<br>Designed to Last</h1>
+      <span class="title-line"></span>
+
+      <p class="hero-text">Delivering dependable home appliance solutions with modern design, trusted quality, and performance for everyday living.</p>
+
+      <ul class="features">
+        <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Premium Build Quality</li>
+        <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Reliable Performance</li>
+        <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Modern Appliance Solutions</li>
+      </ul>
+
+      <div class="hero-buttons">
+        <a href="products.php" class="btn btn-primary">Explore Products
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+        <a href="contact.php" class="btn btn-outline">Get in Touch
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+    </div>
 
     <div class="hero-controls">
       <div class="hero-counter">
@@ -248,12 +271,22 @@
 
       document.getElementById('heroTotal').textContent = pad(playlist.length);
 
+      const hero = document.querySelector(".hero");
+      const content = document.querySelector(".hero-content");
+      function placeContent(idx) {
+        // video 2 has its own text, so hide the hero text and buttons while it plays
+        hero.classList.toggle("hero-clean", idx === 1);
+      }
+      placeContent(0);
+
       function go(i) {
-        current = (i + playlist.length) % playlist.length;
+        const next = (i + playlist.length) % playlist.length;
+        current = next;
         video.src = playlist[current];
         cur.textContent = pad(current + 1);
-        bar.style.width = '0%';
+        bar.style.width = "0%";
         video.play().catch(() => {});
+        placeContent(current);
       }
 
       video.addEventListener('ended', () => go(current + 1));

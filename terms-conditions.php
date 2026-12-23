@@ -61,7 +61,7 @@ function policyInlineMarkdown(string $text): string
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=31">
+  <link rel="stylesheet" href="assets/css/style.css?v=34">
   <style>
     .terms-conditions { max-width: 1100px; margin: 0 auto; padding: 72px 24px 96px; color: #f1f7f6; line-height: 1.75; }
     .terms-conditions h1, .terms-conditions h2, .terms-conditions h3 { color: #ffffff; line-height: 1.3; }
