@@ -56,6 +56,7 @@ function policyInlineMarkdown(string $text): string
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <?php require __DIR__ . "/includes/favicon.php"; ?>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Privacy Policy for RAK Appliances Private Limited.">
   <title>Privacy Policy | RAK Appliances</title>

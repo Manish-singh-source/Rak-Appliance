@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <?php require __DIR__ . "/includes/favicon.php"; ?>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Learn about RAK Appliances, our story, our values and our focus on dependable home appliance solutions.">
   <title>About Us | RAK Appliances</title>
@@ -258,6 +259,55 @@
       font-size: 13px;
     }
 
+    /* animated stats */
+    .about-stat { position: relative; overflow: hidden; transition: background .35s ease; }
+    .about-stat::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(90deg, #11968f, #6fd6cc);
+      transform: translateX(-50%);
+      transition: width .45s ease;
+    }
+    .about-stat:hover { background: #f5fbfa; }
+    .about-stat:hover::after { width: 56%; }
+    .about-stat-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #e4f5f2, #cdece7);
+      color: #0f8a82;
+      transition: transform .4s cubic-bezier(.22,.8,.24,1), background .3s, color .3s;
+    }
+    .about-stat:hover .about-stat-icon { background: linear-gradient(145deg, #11968f, #0d7f79); color: #fff; transform: translateY(-4px) rotate(-6deg); }
+    .about-stat strong { min-height: 1.3em; font-variant-numeric: tabular-nums; }
+    .about-stat strong.is-typing::after {
+      content: '';
+      display: inline-block;
+      width: 2px;
+      height: .9em;
+      margin-left: 3px;
+      vertical-align: -.1em;
+      background: #138b82;
+      animation: statCaret .7s steps(1) infinite;
+    }
+    @keyframes statCaret { 50% { opacity: 0; } }
+    .stats-ready .about-stat { opacity: 0; transform: translateY(18px); }
+    .stats-ready.stats-in .about-stat { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.22,.8,.24,1), background .35s ease; }
+    .stats-ready.stats-in .about-stat:nth-child(2) { transition-delay: .15s, .15s, 0s; }
+    .stats-ready.stats-in .about-stat:nth-child(3) { transition-delay: .3s, .3s, 0s; }
+    @media (prefers-reduced-motion: reduce) {
+      .stats-ready .about-stat { opacity: 1; transform: none; }
+      .about-stat, .about-stat-icon, .about-stat::after { transition: none; }
+    }
+
     .about-story {
       padding: 110px 24px 90px;
     }
@@ -427,7 +477,7 @@
       line-height: 1.75;
     }
 
-    .about-cta-wrap { padding: 78px 24px; }
+    .about-cta-wrap { padding: 0 24px 78px; background: #edf6f4; }
 
     .about-cta {
       position: relative;
@@ -452,6 +502,8 @@
       font-size: clamp(25px, 3vw, 36px);
       font-weight: 500;
       line-height: 1.25;
+      text-transform: uppercase;
+      letter-spacing: .5px;
     }
 
     .about-cta p {
@@ -499,7 +551,7 @@
       .about-values { padding: 68px 20px; }
       .about-values-grid { grid-template-columns: 1fr; }
       .about-value-card { min-height: 0; }
-      .about-cta-wrap { padding: 55px 16px; }
+      .about-cta-wrap { padding: 0 16px 55px; }
       .about-cta { padding: 34px 25px; }
       .about-cta-inner { align-items: flex-start; flex-direction: column; }
     }
@@ -529,9 +581,18 @@
 
     <div class="about-stats-wrap" aria-label="RAK Appliances at a glance">
       <div class="about-stats">
-        <div class="about-stat"><strong>2018</strong><span>Established</span></div>
-        <div class="about-stat"><strong>Quality First</strong><span>In every product decision</span></div>
-        <div class="about-stat"><strong>Across Markets</strong><span>India, Asia and the Gulf</span></div>
+        <div class="about-stat">
+          <i class="about-stat-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg></i>
+          <strong data-count-to="2018" data-count-from="1990">2018</strong><span>Established</span>
+        </div>
+        <div class="about-stat">
+          <i class="about-stat-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></i>
+          <strong data-type>Quality First</strong><span>In every product decision</span>
+        </div>
+        <div class="about-stat">
+          <i class="about-stat-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.600 18.400 12 21c-2.600-2.600-3.900-5.600-3.900-9S9.400 5.600 12 3z"/></svg></i>
+          <strong data-type>Across Markets</strong><span>India, Asia and the Gulf</span>
+        </div>
       </div>
     </div>
 
@@ -604,7 +665,7 @@
             <h2>Get to know how we build performance.</h2>
             <p>Explore our manufacturing capabilities and the care behind our products.</p>
           </div>
-          <a class="about-action" href="manufacturing.php">Explore manufacturing <span aria-hidden="true">↗</span></a>
+          <a class="about-action" href="manufacturing.php">Explore Manufacturing <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -645,6 +706,52 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
 
       document.querySelectorAll('[data-about-reveal]').forEach(element => observer.observe(element));
+    })();
+
+    // Stats: count-up for the year, typing for the words
+    (function () {
+      const stats = document.querySelector('.about-stats');
+      if (!stats) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !('IntersectionObserver' in window)) return;
+
+      const counters = [...stats.querySelectorAll('[data-count-to]')];
+      const typers = [...stats.querySelectorAll('[data-type]')];
+      typers.forEach(el => { el.dataset.full = el.textContent; el.textContent = ''; });
+      counters.forEach(el => { el.textContent = el.dataset.countFrom; });
+      stats.classList.add('stats-ready');
+
+      function countUp(el, delay) {
+        const from = +el.dataset.countFrom, to = +el.dataset.countTo, dur = 1600;
+        setTimeout(() => {
+          const t0 = performance.now();
+          (function tick(now) {
+            const p = Math.min((now - t0) / dur, 1);
+            el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+          })(t0);
+        }, delay);
+      }
+
+      function typeIn(el, delay) {
+        const text = el.dataset.full;
+        setTimeout(() => {
+          el.classList.add('is-typing');
+          let i = 0;
+          const iv = setInterval(() => {
+            el.textContent = text.slice(0, ++i);
+            if (i >= text.length) { clearInterval(iv); setTimeout(() => el.classList.remove('is-typing'), 900); }
+          }, 55);
+        }, delay);
+      }
+
+      new IntersectionObserver((entries, obs) => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        stats.classList.add('stats-in');
+        counters.forEach(el => countUp(el, 300));
+        typers.forEach((el, i) => typeIn(el, 600 + i * 350));
+      }, { threshold: .35 }).observe(stats);
     })();
   </script>
 </body>
