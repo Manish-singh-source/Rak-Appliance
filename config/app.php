@@ -4,7 +4,7 @@
 
 return [
     'name'     => 'RAK Appliances',
-    'base_url' => 'http://localhost/rak',             // No trailing slash. Override on production.
+    'base_url' => 'https://healthy-palegoldenrod-woodcock-76.hostingersite.com/',   // No trailing slash. Override on production.
     'timezone' => 'Asia/Kolkata',
     'env'      => 'development',              // 'development' | 'production'
 
