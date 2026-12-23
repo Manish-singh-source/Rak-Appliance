@@ -123,7 +123,7 @@ body { animation: rakPageFade .6s ease-out both; }
 }
 
 .logo img {
-  height: 46px;
+  height: 111px;
   display: block;
 }
 
@@ -1142,6 +1142,17 @@ body { animation: rakPageFade .6s ease-out both; }
 .mfg-big .mfg-pill { left: 14px; bottom: 16px; }
 
 @media (max-width: 1280px) {
+  .mfg-container {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    padding: 0 32px;
+    gap: 28px;
+  }
+  .mfg-content h2 { font-size: clamp(38px, 3.5vw, 44px); }
+  .mfg-content p { font-size: 18px; }
+  .mfg-btn { padding: 0 24px; font-size: 16px; }
+}
+
+@media (max-width: 900px) {
   .mfg-container { grid-template-columns: 1fr; padding: 0 20px; gap: 40px; }
   .mfg-content h2 { font-size: 44px; }
 }
@@ -1408,8 +1419,15 @@ body { animation: rakPageFade .6s ease-out both; }
 }
 
 @media (max-width: 1280px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-  .footer-col:nth-child(3) { border-left: none; padding-left: 38px; }
+  .footer-container { padding: 0 24px; }
+  .footer-grid { grid-template-columns: 1.1fr .85fr .9fr 1.2fr; }
+  .footer-col { padding-left: 18px; padding-right: 18px; }
+  .footer-col:first-child { padding-left: 18px; }
+  .f-title { font-size: 23px; }
+  .f-product { gap: 12px; padding-left: 12px; padding-right: 12px; font-size: 14px; }
+  .f-contact li { gap: 12px; font-size: 14px; }
+  .f-contact li + li { font-size: 14px; }
+  .f-enquiry { padding: 0 22px; font-size: 17px; }
   .f-features { margin: 40px 0 0; }
   .f-feature { gap: 16px; font-size: 15px; }
   .f-feature svg { width: 40px; height: 40px; }

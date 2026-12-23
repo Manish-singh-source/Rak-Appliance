@@ -21,11 +21,11 @@
             <h4 class="f-title">Quick Links</h4>
             <ul class="f-links">
               <li><a href="index.php">Home</a></li>
-              <li><a href="about.php">About Us</a></li>
+              <li><a href="about.php">About RAK</a></li>
               <li><a href="manufacturing.php">Manufacturing</a></li>
-              <li><a href="certifications.php">Quality &amp; Certifications</a></li>
+              <li><a href="certifications.php">Certifications</a></li>
               <li><a href="products.php">Products</a></li>
-              <li><a href="register.php">Register</a></li>
+              <li><a href="register.php">OEM Enquiry</a></li>
             </ul>
           </div>
 

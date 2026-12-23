@@ -1,6 +1,6 @@
 <nav class="navbar">
   <a href="index.php" class="logo">
-    <img src="assets/myimage/logo.png" alt="RAK">
+    <img src="assets/myimage/logoheader.png" alt="RAK">
   </a>
   <span class="logo-divider"></span>
 
@@ -20,7 +20,7 @@
     id="navLinks"
     onclick="if (event.target.closest('a')) { this.closest('.navbar').classList.remove('open'); this.closest('.navbar').querySelector('.menu-toggle').setAttribute('aria-expanded', 'false'); }">
     <li><a href="index.php"<?= $page === 'home' ? ' class="active" aria-current="page"' : '' ?>>Home</a></li>
-    <li><a href="about.php"<?= $page === 'about' ? ' class="active" aria-current="page"' : '' ?>>About</a></li>
+    <li><a href="about.php"<?= $page === 'about' ? ' class="active" aria-current="page"' : '' ?>>About RAK</a></li>
     <li><a href="products.php"<?= $page === 'products' ? ' class="active" aria-current="page"' : '' ?>>Products</a></li>
     <li><a href="manufacturing.php"<?= $page === 'manufacturing' ? ' class="active" aria-current="page"' : '' ?>>Manufacturing</a></li>
     <li><a href="certifications.php"<?= $page === 'certifications' ? ' class="active" aria-current="page"' : '' ?>>Certifications</a></li>

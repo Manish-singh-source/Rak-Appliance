@@ -451,6 +451,8 @@
             padding: 25px;
             border-top: 1px solid var(--border);
             flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .motor-category {
@@ -477,7 +479,7 @@
         }
 
         .motor-bottom {
-            margin-top: 18px;
+            margin-top: auto;
             padding-top: 18px;
             border-top: 1px solid var(--border);
             display: flex;

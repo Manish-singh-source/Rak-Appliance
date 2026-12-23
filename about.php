@@ -67,11 +67,33 @@
     .about-hero {
       position: relative;
       overflow: hidden;
-      padding: 155px 24px 92px;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      padding: 160px 24px 80px;
       color: #fff;
       background:
         radial-gradient(circle at 85% 20%, rgba(32, 173, 160, .38), transparent 32%),
         linear-gradient(120deg, #0d292e 0%, #124b4a 58%, #147c73 100%);
+    }
+
+    .about-hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(120deg, rgba(9,30,36,.78), rgba(18,56,61,.62) 60%, rgba(34,101,104,.58));
+      content: "";
+      pointer-events: none;
+    }
+
+    .about-hero-video {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
 
     .about-hero::after {
@@ -97,15 +119,16 @@
 
     .about-hero-inner {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: grid;
-      grid-template-columns: .95fr 1fr;
+      grid-template-columns: 1fr;
       align-items: center;
-      gap: 64px;
+      gap: 0;
+      text-align: center;
     }
 
-    .about-hero-copy-block { order: 1; text-align: left; }
-    .about-hero-visual { order: 2; }
+    .about-hero-copy-block { order: 1; text-align: center; }
+    .about-hero-visual { display: none; }
 
     .about-kicker {
       display: inline-flex;
@@ -129,10 +152,10 @@
     .about-kicker::before { display: none; }
 
     .about-hero h1 {
-      max-width: 650px;
-      margin: 0 0 22px;
-      font-size: clamp(56px, 7vw, 96px);
-      font-weight: 600;
+      max-width: none;
+      margin: 0;
+      font-size: clamp(42px, 5vw, 76px);
+      font-weight: 800;
       line-height: 1.12;
       letter-spacing: -2px;
     }
@@ -530,7 +553,7 @@
     }
 
     @media (max-width: 700px) {
-      .about-hero { padding: 135px 20px 75px; }
+      .about-hero { min-height: 560px; padding: 125px 20px 50px; }
       .about-hero-inner,
       .about-story-grid { grid-template-columns: 1fr; }
       .about-hero-inner { gap: 38px; }
@@ -568,13 +591,13 @@
 <body class="about-page">
   <main>
     <section class="about-hero">
+      <video class="about-hero-video" autoplay muted loop playsinline aria-hidden="true">
+        <source src="assets/myimage/rakaboutvideo.mp4" type="video/mp4">
+      </video>
       <?php require __DIR__ . '/header.php'; ?>
       <div class="about-hero-inner">
         <div class="about-hero-copy-block">
           <h1>ABOUT RAK</h1>
-        </div>
-        <div class="about-hero-visual">
-          <img src="assets/myimage/about-banner.png" alt="Metal grinding sparks in a manufacturing workshop">
         </div>
       </div>
     </section>
