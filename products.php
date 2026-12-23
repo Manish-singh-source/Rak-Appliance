@@ -18,7 +18,7 @@
     .breadcrumb-content a { color: #fff; }
     .breadcrumb-content a:hover { color: #d8f3ef; }
     .breadcrumb-content strong { color: #fff; font-weight: 600; }
-    .catalog-main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 38px 20px 76px; box-sizing: border-box; }
+    .catalog-main { width: 100%; max-width: 1320px; margin: 0 auto; padding: 38px 20px 76px; box-sizing: border-box; }
     .catalog-intro { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
     .catalog-intro h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 500; letter-spacing: -.6px; }
     .catalog-intro p { margin-top: 8px; color: #667c79; font-size: 14px; line-height: 1.7; }
