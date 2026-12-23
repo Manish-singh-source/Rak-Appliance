@@ -1608,3 +1608,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   -webkit-user-drag: none;
 }
 .products-track img { -webkit-user-drag: none; user-drag: none; }
+
+/* ===== HEADER: same width on every page (mobile + desktop) ===== */
+.header.header.header { padding-left: 0; padding-right: 0; }
+
+/* stop slide-in animations / decorative shapes from widening the page (phone would zoom out) */
+html, body { overflow-x: clip; max-width: 100%; }
