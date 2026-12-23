@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="stylesheet" href="assets/css/style.css?v=21">
   <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body>
@@ -19,31 +19,18 @@
     <!-- Header -->
     <?php require __DIR__ . '/header.php'; ?>
 
-    <!-- Hero content -->
-    <div class="hero-content">
-      <!-- <div class="badge">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>
-        Welcome to RAK Appliances
-      </div> -->
+    <!-- Hero video: m1 plays first, then m2, then loops back -->
+    <video class="hero-video" id="heroVideo" src="assets/myimage/m1.mp4" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
 
-      <h1>Built to Perform,<br>Designed to Last</h1>
-      <span class="title-line"></span>
-
-      <p class="hero-text">Delivering dependable home appliance solutions with modern design, trusted quality, and performance for everyday living.</p>
-
-      <ul class="features">
-        <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Premium Build Quality</li>
-        <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Reliable Performance</li>
-        <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Modern Appliance Solutions</li>
-      </ul>
-
-      <div class="hero-buttons">
-        <a href="products.php" class="btn btn-primary">Explore Products
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </a>
-        <a href="contact.php" class="btn btn-outline">Get in Touch
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-        </a>
+    <div class="hero-controls">
+      <div class="hero-counter">
+        <span class="hero-cur" id="heroCur">01</span>
+        <span class="hero-track"><i id="heroBar"></i></span>
+        <span class="hero-total" id="heroTotal">02</span>
+      </div>
+      <div class="hero-nav">
+        <button type="button" id="heroPrev">PREV</button>
+        <button type="button" id="heroNext">NEXT</button>
       </div>
     </div>
   </section>
@@ -242,6 +229,36 @@
 
   <!-- ================= FOOTER ================= -->
   <?php require __DIR__ . '/footer.php'; ?>
+
+  <script>
+    (function () {
+      const video = document.getElementById('heroVideo');
+      if (!video) return;
+      const playlist = ['assets/myimage/m1.mp4', 'assets/myimage/m2.mp4'];
+      const cur = document.getElementById('heroCur');
+      const bar = document.getElementById('heroBar');
+      const pad = n => String(n).padStart(2, '0');
+      let current = 0;
+
+      document.getElementById('heroTotal').textContent = pad(playlist.length);
+
+      function go(i) {
+        current = (i + playlist.length) % playlist.length;
+        video.src = playlist[current];
+        cur.textContent = pad(current + 1);
+        bar.style.width = '0%';
+        video.play().catch(() => {});
+      }
+
+      video.addEventListener('ended', () => go(current + 1));
+      video.addEventListener('timeupdate', () => {
+        if (video.duration) bar.style.width = (video.currentTime / video.duration * 100) + '%';
+      });
+      document.getElementById('heroPrev').addEventListener('click', () => go(current - 1));
+      document.getElementById('heroNext').addEventListener('click', () => go(current + 1));
+      video.play().catch(() => {});
+    })();
+  </script>
 
   <script>
     document.documentElement.classList.add('rak-reveal-ready');
