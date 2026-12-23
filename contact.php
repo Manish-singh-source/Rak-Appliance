@@ -363,7 +363,6 @@ function cv(string $key, string $default = ''): string {
   <main>
     <section class="contact-intro">
       <div class="contact-intro-inner">
-        <span class="contact-kicker">Let's Talk</span>
         <h1>Get in touch</h1>
         <p>Have a question or just want to say hello? Send us a message and we'll get back to you shortly.</p>
       </div>

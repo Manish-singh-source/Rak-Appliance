@@ -58,7 +58,7 @@
                 <a href="tel:+919870206980">+91 98702 06980</a>
               </li>
             </ul>
-            <a href="enquiry.php" class="f-enquiry">Business Enquiry
+            <a href="register.php" class="f-enquiry">OEM Enquiry
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </a>
           </div>
@@ -89,7 +89,7 @@
     <!-- bottom bar -->
     <div class="footer-bottom">
       <div class="footer-container footer-bottom-inner">
-        <p>&copy; <?= date('Y') ?> RAK Appliances Pvt. Ltd. All Rights Reserved.</p>
+        <p>&copy; <?= date('Y') ?> RAK Appliances Pvt. Ltd. All Rights Reserved. Design by <a href="https://technofra.com/" target="_blank" rel="noopener">Technofra</a></p>
         <div class="fb-right">
           <a href="privacy-policy.php">Privacy Policy</a>
           <span class="fb-sep"></span>

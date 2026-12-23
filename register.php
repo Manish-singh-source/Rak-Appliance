@@ -19,8 +19,8 @@ function rv(string $key, $default = '') {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Become a Vendor - Register with RAK Appliances for product enquiries and wholesale registrations.">
-  <title>Become a Vendor | RAK Appliances</title>
+  <meta name="description" content="OEM Enquiry - Register with RAK Appliances for product enquiries and wholesale registrations.">
+  <title>OEM Enquiry | RAK Appliances</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -331,7 +331,7 @@ function rv(string $key, $default = '') {
     <div class="breadcrumb-content">
       <a href="index.php">Home</a>
       <span>›</span>
-      <strong>Become a Vendor</strong>
+      <strong>OEM Enquiry</strong>
     </div>
   </nav>
 
@@ -350,7 +350,7 @@ function rv(string $key, $default = '') {
 
         <div class="register-form-card">
           <div class="register-form-head">
-            <span>Become a Vendor</span>
+            <span>OEM Enquiry</span>
             <h2>Tell us about your requirements</h2>
           </div>
 
@@ -407,7 +407,7 @@ function rv(string $key, $default = '') {
                   <option value="">Select a product</option>
                   <option>Mixer Grinder</option>
                   <option>Mixer Motor</option>
-                  <option>Home Appliances</option>
+                  <!-- <option>Home Appliances</option> -->
                   <option>Other</option>
                 </select>
               </div>
@@ -415,7 +415,7 @@ function rv(string $key, $default = '') {
                 <label for="quantity">Quantity Required *</label>
                 <input id="quantity" name="quantity" type="number" min="1" step="1" value="<?= e(rv('quantity')) ?>" required>
               </div>
-              <div class="form-field full">
+              <!-- <div class="form-field full">
                 <span class="purchase-label">Purchase Type *</span>
                 <div class="purchase-options">
                   <div class="purchase-option">
@@ -431,7 +431,7 @@ function rv(string $key, $default = '') {
                     <label for="retail">Retail</label>
                   </div>
                 </div>
-              </div>
+              </div> -->
               <div class="form-field full">
                 <label for="message">Message <span class="optional">(Optional)</span></label>
                 <textarea id="message" name="message"></textarea>
