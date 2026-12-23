@@ -6,6 +6,7 @@
 <head>
 
     <meta charset="UTF-8">
+  <?php require __DIR__ . "/includes/favicon.php"; ?>
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
@@ -14,7 +15,7 @@
           content="Explore RAK Appliances motor manufacturing,
           precision engineering and quality testing.">
 
-    <title>Manufacturing & Testing | RAK Appliances</title>
+    <title>Manufacturing &amp; Testing | RAK Appliances</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 

@@ -46,6 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<?php $iconBase = "../assets/myimage/"; require __DIR__ . "/../includes/favicon.php"; ?>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Login | RAK Appliances</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">

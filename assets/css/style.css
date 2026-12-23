@@ -1380,6 +1380,10 @@ body { animation: rakPageFade .6s ease-out both; }
 
 .f-social a:hover { background: #fff; color: #0a4c4c; }
 
+.footer-brand .f-social { margin-top: 18px; }
+.footer-brand .f-social a { border-color: #0a4c4c; color: #0a4c4c; }
+.footer-brand .f-social a:hover { background: #0a4c4c; color: #fff; }
+
 .whatsapp-float {
   position: fixed;
   right: 24px;

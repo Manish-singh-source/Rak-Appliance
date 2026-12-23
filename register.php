@@ -18,6 +18,7 @@ function rv(string $key, $default = '') {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <?php require __DIR__ . "/includes/favicon.php"; ?>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="OEM Enquiry - Register with RAK Appliances for product enquiries and wholesale registrations.">
   <title>OEM Enquiry | RAK Appliances</title>
