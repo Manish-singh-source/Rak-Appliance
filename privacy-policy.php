@@ -63,7 +63,7 @@ function policyInlineMarkdown(string $text): string
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=30">
+  <link rel="stylesheet" href="assets/css/style.css?v=31">
   <style>
     .privacy-policy { max-width: 1100px; margin: 0 auto; padding: 72px 24px 96px; color: #f1f7f6; line-height: 1.75; }
     .privacy-policy h1, .privacy-policy h2, .privacy-policy h3 { color: #ffffff; line-height: 1.3; }

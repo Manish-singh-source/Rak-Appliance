@@ -459,7 +459,7 @@ body { animation: rakPageFade .6s ease-out both; }
 
 @media (max-width: 600px) {
   .navbar { padding: 0 14px; height: 60px; }
-  .logo img { height: 55px; }
+  .logo img { height: 80px; margin: -10px 0; }
   .search-btn { margin: 0 12px; }
   .btn-talk { padding: 9px 14px; font-size: 13px; }
   .nav-actions { margin-left: auto; }
