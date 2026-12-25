@@ -337,6 +337,12 @@
           </button>
           <figcaption>Bureau of Indian Standards</figcaption>
         </figure>
+        <figure class="certification-card">
+          <button class="certification-image-trigger" type="button" aria-label="View full-size IEC CB Test Certificate">
+            <img src="assets/myimage/certificte%20IEC.png" alt="IEC CB Test Certificate, reference NL2-025025">
+          </button>
+          <figcaption>IEC CB Test Certificate</figcaption>
+        </figure>
       </div>
     </section>
   </main>

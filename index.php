@@ -110,17 +110,37 @@
       </div>
 
       <div class="partners-slider">
-        <div class="partners-grid">
-          <div class="partner-card"><img src="assets/myimage/crologo.webp" alt="Croma"></div>
-          <div class="partner-card"><img src="assets/myimage/panasonic.png" alt="Panasonic"></div>
-          <div class="partner-card"><img src="assets/myimage/nestologo.png" alt="Nesto"></div>
-          <div class="partner-card"><img src="assets/myimage/sowbaghya.png" alt="Sowbhagya"></div>
-          <div class="partner-card"><img src="assets/myimage/isonic.png" alt="iSonic"></div>
-          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/crologo.webp" alt=""></div>
-          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/panasonic.png" alt=""></div>
-          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/nestologo.png" alt=""></div>
-          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/sowbaghya.png" alt=""></div>
-          <div class="partner-card partner-card-copy" aria-hidden="true"><img src="assets/myimage/isonic.png" alt=""></div>
+        <div class="partners-track">
+          <div class="partners-grid">
+            <div class="partner-card"><img src="assets/myimage/cookwell certificate.png" alt="Cookwell"></div>
+            <div class="partner-card"><img src="assets/myimage/agera certificate.png" alt="Agera"></div>
+            <div class="partner-card"><img src="assets/myimage/oscar certificate.png" alt="Oscar"></div>
+            <div class="partner-card"><img src="assets/myimage/elora certificate.png" alt="Elora"></div>
+            <div class="partner-card"><img src="assets/myimage/vivento certificate.png" alt="Vivento"></div>
+            <div class="partner-card"><img src="assets/myimage/talal certificate.png" alt="Talal Group of Companies"></div>
+            <div class="partner-card"><img src="assets/myimage/thangamcertificate.png" alt="Thangam"></div>
+            <div class="partner-card"><img src="assets/myimage/bonzun certificate.png" alt="Bonzun"></div>
+            <div class="partner-card"><img src="assets/myimage/isonic certificate.png" alt="iSonic"></div>
+            <div class="partner-card"><img src="assets/myimage/nesto certificate 1.png" alt="Nesto"></div>
+            <div class="partner-card"><img src="assets/myimage/panasonic logo final.png" alt="Panasonic"></div>
+            <div class="partner-card"><img src="assets/myimage/croma cert.png" alt="Croma"></div>
+            <div class="partner-card"><img src="assets/myimage/partners sowbghya.png" alt="Sowbhagya"></div>
+          </div>
+          <div class="partners-grid" aria-hidden="true">
+            <div class="partner-card"><img src="assets/myimage/cookwell certificate.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/agera certificate.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/oscar certificate.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/elora certificate.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/vivento certificate.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/talal certificate.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/thangamcertificate.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/bonzun certificate.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/isonic certificate.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/nesto certificate 1.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/panasonic logo final.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/croma cert.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/partners sowbghya.png" alt=""></div>
+          </div>
         </div>
       </div>
     </div>
@@ -151,24 +171,28 @@
 
     <div class="products-track">
       <a href="products.php" class="product-card" data-cat="mixer">
-        <div class="product-img"><img src="assets/myimage/s1.png" alt="Mixer Grinder"></div>
+        <div class="product-img"><img src="assets/myimage/rak-product-60.jpg" alt="RAK mixer grinder product"></div>
         <h4>Mixer Grinder</h4>
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
-        <div class="product-img"><img src="assets/myimage/mixer%20home.png" alt="Red Mixer Grinder"></div>
+        <div class="product-img"><img src="assets/myimage/rak-product-57.jpg" alt="RAK mixer grinder product"></div>
         <h4>Mixer Grinder</h4>
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
-        <div class="product-img"><img src="assets/myimage/mixer%20home%202.png" alt="Black Mixer Grinder"></div>
+        <div class="product-img"><img src="assets/myimage/rak-product-68.jpg" alt="RAK mixer grinder product"></div>
+        <h4>Mixer Grinder</h4>
+      </a>
+      <a href="products.php" class="product-card" data-cat="mixer">
+        <div class="product-img"><img src="assets/myimage/rak-product-53.jpg" alt="RAK mixer grinder product"></div>
+        <h4>Mixer Grinder</h4>
+      </a>
+      <a href="products.php" class="product-card" data-cat="mixer">
+        <div class="product-img"><img src="assets/myimage/rak-product-65.jpg" alt="RAK mixer grinder product"></div>
         <h4>Mixer Grinder</h4>
       </a>
       <a href="manufacturing.php" class="product-card" data-cat="motor">
         <div class="product-img"><img src="assets/myimage/about1.png" alt="Mixer Motor"></div>
         <h4>Mixer Motor</h4>
-      </a>
-      <a href="products.php" class="product-card" data-cat="mixer">
-        <div class="product-img"><img src="assets/myimage/s4.png" alt="Mixer Grinder"></div>
-        <h4>Mixer Grinder</h4>
       </a>
       <a href="manufacturing.php" class="product-card" data-cat="motor">
         <div class="product-img"><img src="assets/myimage/motor.png" alt="Mixer Motor" style="object-position: 72% center;"></div>
@@ -243,7 +267,7 @@
       document.getElementById('heroTotal').textContent = pad(playlist.length);
 
       function go(i) {
-        current = (i + playlist.length) % playlist.length;
+      current = (i + playlist.length) % playlist.length;
         video.src = playlist[current];
         cur.textContent = pad(current + 1);
         bar.style.width = '0%';
@@ -260,10 +284,11 @@
     })();
   </script>
 
+.
   <script>
     document.documentElement.classList.add('rak-reveal-ready');
 
-    (function () {
+    (function () {`
       const selectors = [
         '.about-image', '.about-content',
         '.cat-card', '.partners-head', '.partner-card',

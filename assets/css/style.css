@@ -789,14 +789,11 @@ body { animation: rakPageFade .6s ease-out both; }
   color: rgba(255, 255, 255, 0.95);
 }
 
-.partners-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 72px;
-}
-
-.partners-slider { width: 100%; }
+.partners-slider { width: 100%; overflow: hidden; margin-top: 72px; }
+.partners-track { display: flex; width: max-content; animation: partnersSlide 42s linear infinite; will-change: transform; }
+.partners-grid { display: flex; flex: 0 0 auto; gap: 16px; padding-right: 16px; }
+.partners-slider:hover .partners-track { animation-play-state: paused; }
+@keyframes partnersSlide { to { transform: translateX(-50%); } }
 
 .partners-grid-2 {
   grid-template-columns: repeat(3, 1fr);
@@ -806,8 +803,10 @@ body { animation: rakPageFade .6s ease-out both; }
 }
 
 .partner-card {
-  height: 128px;
-  padding: 14px;
+  flex: 0 0 176px;
+  width: 176px;
+  height: 112px;
+  padding: 12px;
   background: #fff;
   border-radius: 12px;
   overflow: hidden;
@@ -843,7 +842,9 @@ body { animation: rakPageFade .6s ease-out both; }
 
 @media (max-width: 1024px) {
   .partners-head h2 { font-size: 48px; }
-  .partners-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 50px; gap: 10px; }
+  .partners-slider { margin-top: 50px; }
+  .partners-grid { gap: 12px; padding-right: 12px; }
+  .partner-card { flex-basis: 160px; width: 160px; height: 104px; }
   .partners-grid-2 .partner-card { height: 128px; }
 }
 
@@ -853,30 +854,17 @@ body { animation: rakPageFade .6s ease-out both; }
   .partners-tag span { width: 40px; }
   .partners-head h2 { font-size: 36px; }
   .partners-head p { font-size: 16px; }
-  .partners-grid {
-    display: flex;
-    width: max-content;
-    gap: 12px;
-    margin-top: 30px;
-    animation: partnersMobileSlide 22s linear infinite;
-    will-change: transform;
-  }
+  .partners-slider { margin-top: 30px; }
+  .partners-track { animation-duration: 34s; }
+  .partners-grid { gap: 12px; padding-right: 12px; }
   .partner-card {
-    flex: 0 0 calc((100vw - 52px) / 2);
-    width: calc((100vw - 52px) / 2);
-    height: clamp(76px, 24vw, 112px);
+    flex: 0 0 142px;
+    width: 142px;
+    height: 88px;
     padding: 5px;
     border-radius: 8px;
   }
   .partner-card img { padding: 3px; }
-  .partner-card.partner-card-copy { display: flex; }
-  .partners-slider { overflow: hidden; }
-  .partners-slider:hover .partners-grid { animation-play-state: paused; }
-}
-
-@keyframes partnersMobileSlide {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 6px)); }
 }
 
 /* ================= OUR PRODUCTS ================= */

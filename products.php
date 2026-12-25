@@ -2,27 +2,16 @@
 $page = 'products';
 
 // name (alt text only), image, accent colour, wide?
-$products = [
-  ['Classic Black & White', '2mixer.png',   '#7f9a96'],
-  ['Aqua Series',           '3mixer.png',   '#43c0c4'],
-  ['Phantom Series',        's1.png',       '#6f8a92'],
-  ['Wine Series',           's4.png',       '#b02a46'],
-  ['Aqua Edge',             'mixer1.webp',  '#4dc7c9'],
-  ['Green Series',          'mixer2.webp',  '#58b85c'],
-  ['Orange Series',         'mixer3.webp',  '#f08a24'],
-  ['Emerald Series',        'mixer4.webp',  '#25a06a'],
-  ['Ruby Series',           'mixer5.webp',  '#c92d36'],
-  ['Classic White Series',  'mixer6.webp',  '#8fa0aa'],
-  ['Violet Series',         'mixer7.webp',  '#7e55d8'],
-  ['Pink Series',           'mixer8.webp',  '#ee6fa8'],
-  ['Lavender Series',       'mixer9.webp',  '#a283e0'],
-  ['Silver Series',         'mixer10.webp', '#9aa6af'],
-  ['Pink Noir Series',      'mixer11.webp', '#dc5390'],
-  ['Black & Gold Series',   'mixer12.webp', '#c9a24a'],
-  ['Croma Series',          'mixer13.webp', '#64737d'],
-  ['Classic Black Series',  'mixer14.webp', '#55616b'],
-  ['Croma Style Series',    'mixer15.webp', '#64737d'],
-];
+$mixerAccents = ['#168f88', '#43a876', '#4da9b5', '#7f9a96', '#c7804e', '#8c78b8', '#b95f70', '#6684a2'];
+$products = [];
+for ($i = 1; $i <= 40; $i++) {
+  $number = str_pad((string) $i, 2, '0', STR_PAD_LEFT);
+  $products[] = [
+    "RAK Mixer $number",
+    "rak-mixer-$number.jpg",
+    $mixerAccents[($i - 1) % count($mixerAccents)],
+  ];
+}
 $total = count($products);
 ?>
 <!DOCTYPE html>
@@ -51,14 +40,18 @@ $total = count($products);
 
     /* ───────── Hero stage ───────── */
     .stage { --accent: #1b8a8a; position: relative; overflow: hidden; border-radius: 28px; background:
-        radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--accent) 30%, #fff) 0%, color-mix(in srgb, var(--accent) 10%, #f4faf9) 46%, #eef6f5 78%);
+        radial-gradient(ellipse at 50% 82%, color-mix(in srgb, var(--accent) 24%, transparent) 0%, transparent 48%),
+        radial-gradient(circle at 14% 16%, rgba(255,255,255,.95) 0%, transparent 35%),
+        radial-gradient(circle at 88% 22%, color-mix(in srgb, var(--accent) 13%, white) 0%, transparent 38%),
+        linear-gradient(135deg, #f8fcfb 0%, color-mix(in srgb, var(--accent) 9%, #f4faf9) 52%, #e6f1ef 100%);
       box-shadow: 0 30px 70px rgba(19,81,76,.14), inset 0 0 0 1px rgba(255,255,255,.7); transition: background .6s ease; scroll-margin-top: 16px; touch-action: pan-y; }
     .stage::before, .stage::after { position: absolute; border-radius: 50%; content: ''; pointer-events: none; }
     .stage::before { left: 50%; top: 56%; width: min(62vw, 640px); aspect-ratio: 1; border: 1.5px solid color-mix(in srgb, var(--accent) 40%, transparent); transform: translate(-50%, -50%); }
     .stage::after { left: 50%; top: 56%; width: min(46vw, 470px); aspect-ratio: 1; background: color-mix(in srgb, var(--accent) 22%, transparent); filter: blur(2px); transform: translate(-50%, -50%); transition: background .6s ease; }
     .stage-track { position: relative; z-index: 1; height: clamp(380px, 46vw, 590px); }
     .slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transform: translateX(0) scale(.7); transition: transform .7s cubic-bezier(.22,.8,.24,1), opacity .6s ease, filter .6s ease; will-change: transform; }
-    .slide img { max-width: min(54%, 560px); max-height: 86%; object-fit: contain; mix-blend-mode: multiply; filter: drop-shadow(0 28px 26px rgba(20,50,48,.18)); animation: float 6s ease-in-out infinite; }
+    .slide img { max-width: min(68%, 760px); max-height: 91%; object-fit: contain; mix-blend-mode: multiply; filter: drop-shadow(0 28px 30px rgba(20,50,48,.2)); animation: float 6s ease-in-out infinite; }
+    .slide:nth-child(17) img { max-width: min(78%, 880px); max-height: 94%; }
     .slide.is-wide img { max-width: min(80%, 900px); max-height: 88%; border-radius: 18px; mix-blend-mode: normal; filter: none; box-shadow: 0 30px 60px rgba(20,60,56,.22); animation: none; }
     .slide.is-current { z-index: 3; opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); }
     .slide.is-prev, .slide.is-next { z-index: 2; opacity: .32; filter: blur(1.5px); cursor: pointer; pointer-events: auto; }
@@ -104,14 +97,52 @@ $total = count($products);
     .catalog-note { display: flex; justify-content: center; gap: 9px; align-items: center; margin-top: 52px; color: #5e7471; font-size: 12px; }
     .catalog-note b { color: #087f7b; font-weight: 600; }
 
-    @media (max-width: 1100px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+    .product-showcase { margin: 76px calc(50% - 50vw) 0; padding: 76px max(20px, calc((100vw - 1320px) / 2)) 88px; background: #e8f1ef; }
+    .product-showcase-heading { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 34px; text-align: center; }
+    .product-showcase-eyebrow { display: inline-block; margin-bottom: 10px; color: #138a81; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .product-showcase-heading h2 { margin: 0; color: #153f3c; font-size: clamp(28px, 4vw, 44px); font-weight: 600; letter-spacing: -1.4px; }
+    .product-showcase-heading p { max-width: 560px; margin: 10px 0 0; color: #647b77; font-size: 14px; line-height: 1.7; }
+    .product-showcase-count { flex: 0 0 auto; padding: 11px 16px; border: 1px solid #c8dfda; border-radius: 30px; background: rgba(255,255,255,.7); color: #167c73; font-size: 12px; font-weight: 700; letter-spacing: .7px; }
+    .product-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+    .product-card { --product-accent: #138f85; position: relative; min-width: 0; overflow: hidden; padding: 14px; border: 1px solid rgba(255,255,255,.9); border-radius: 20px; background: linear-gradient(150deg, #fff 0%, #f6faf9 100%); box-shadow: 0 8px 24px rgba(25,75,70,.07); opacity: 1; transform: translateY(0); transition: opacity .55s ease, transform .55s cubic-bezier(.2,.75,.25,1), box-shadow .3s ease; }
+    button.product-card { width: 100%; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
+    .product-grid.is-animated .product-card { opacity: 0; transform: translateY(24px) scale(.98); }
+    .product-grid.is-animated .product-card.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgba(25,75,70,.14); }
+    .product-card::before { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--product-accent); content: ''; }
+    .product-card-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #64807b; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .product-card-label span:last-child { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--product-accent) 12%, white); color: var(--product-accent); font-size: 11px; letter-spacing: 0; }
+    .product-card-media { display: grid; min-height: 190px; margin-top: 10px; place-items: center; overflow: hidden; border-radius: 14px; background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--product-accent) 12%, white), #f5f8f7 72%); }
+    .product-card-media img { display: block; width: 100%; height: 190px; padding: 8px; object-fit: contain; mix-blend-mode: multiply; transition: transform .45s cubic-bezier(.2,.75,.25,1); }
+    .product-card:hover .product-card-media img { transform: scale(1.07) rotate(-1deg); }
+    .product-card-name { margin: 13px 2px 2px; color: #214b47; font-size: 13px; font-weight: 600; }
+    .product-pagination { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 30px; }
+    .product-pagination button { min-width: 104px; padding: 11px 16px; border: 1px solid #c9dfdb; border-radius: 30px; background: #fff; color: #167c73; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .product-pagination button:hover:not(:disabled) { transform: translateY(-2px); background: #138a81; color: #fff; }
+    .product-pagination button:disabled { opacity: .45; cursor: not-allowed; }
+    .product-pagination-status { min-width: 95px; color: #58736f; font-size: 13px; font-weight: 600; text-align: center; }
+    .product-preview { position: fixed; width: min(92vw, 1080px); max-width: none; max-height: 92vh; padding: 24px; margin: auto; overflow: visible; border: 1px solid #d7e8e4; border-radius: 22px; background: #f8fbfa; box-shadow: 0 24px 90px rgba(0,0,0,.34); }
+    .product-preview::backdrop { background: rgba(8,27,29,.82); backdrop-filter: blur(5px); }
+    .product-preview-figure { margin: 0; }
+    .product-preview img { display: block; width: 100%; height: min(72vh, 720px); object-fit: contain; }
+    .product-preview figcaption { padding-top: 14px; color: #204a46; font-size: 15px; font-weight: 600; text-align: center; }
+    .product-preview-close, .product-preview-nav { position: absolute; display: grid; place-items: center; border: 0; border-radius: 50%; background: #118d84; color: #fff; cursor: pointer; box-shadow: 0 5px 18px rgba(0,0,0,.2); }
+    .product-preview-close { top: -14px; right: -14px; width: 42px; height: 42px; border: 2px solid white; font-size: 26px; line-height: 1; }
+    .product-preview-nav { top: 50%; width: 48px; height: 48px; transform: translateY(-50%); font-size: 28px; line-height: 1; }
+    .product-preview-previous { left: -24px; }
+    .product-preview-next { right: -24px; }
+    .product-preview-count { margin: 8px 0 0; color: #718783; font-size: 12px; text-align: center; }
+    .product-preview-close:focus-visible, .product-preview-nav:focus-visible { outline: 3px solid #1aa59b; outline-offset: 4px; }
+
+    @media (max-width: 1100px) { .gallery { grid-template-columns: repeat(3, 1fr); } .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (max-width: 760px) {
       .catalog-main { padding: 28px 14px 54px; }
       .catalog-intro { align-items: flex-start; flex-direction: column; margin-bottom: 16px; }
       .catalog-count { display: none; }
       .stage { border-radius: 20px; }
       .stage-track { height: 360px; }
-      .slide img { max-width: 78%; }
+      .slide img { max-width: 84%; }
+      .slide:nth-child(17) img { max-width: 90%; }
       .slide.is-wide img { max-width: 94%; }
       .slide.is-prev { transform: translateX(-78%) scale(.55); }
       .slide.is-next { transform: translateX(78%) scale(.55); }
@@ -124,11 +155,24 @@ $total = count($products);
       .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .tile { border-radius: 18px; }
       .tile::after { display: none; }
+      .product-showcase { margin-top: 50px; padding: 48px 14px 58px; }
+      .product-showcase-heading { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 22px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .product-card { padding: 10px; border-radius: 15px; }
+      .product-card-media, .product-card-media img { min-height: 145px; height: 145px; }
+      .product-card-name { font-size: 12px; }
+      .product-preview { width: calc(100vw - 42px); padding: 16px; }
+      .product-preview img { height: 68vh; }
+      .product-preview-nav { width: 40px; height: 40px; }
+      .product-preview-previous { left: -14px; }
+      .product-preview-next { right: -14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .slide, .tile, .tile img, .stage { transition: none; }
       .slide img { animation: none; }
       .dot.is-active::after { animation: none; transform: none; }
+      .product-card, .product-card-media img { transition: none; }
+      .product-grid.is-animated .product-card { opacity: 1; transform: none; }
     }
   </style>
   <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
@@ -146,10 +190,9 @@ $total = count($products);
   <main class="catalog-main">
     <div class="catalog-intro">
       <div>
-        <h2>Made for everyday moments</h2>
-        <p>Explore our mixer grinder collection, crafted for dependable performance in every kitchen.</p>
+        <h2>From Concept to Production – We Build Your Vision</h2>
+        <p>Discover RAK's comprehensive range of mixer grinders, engineered to meet evolving market demands. From product development to large-scale manufacturing, we deliver reliable appliance solutions for businesses worldwide..</p>
       </div>
-      <span class="catalog-count">Our collection · <?= $total ?> models</span>
     </div>
 
     <section class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Mixer grinder collection">
@@ -169,18 +212,45 @@ $total = count($products);
       </div>
     </section>
 
-    <div class="gallery-title" aria-hidden="true"><i></i></div>
+    <section class="product-showcase" aria-labelledby="product-showcase-title">
+      <div class="product-showcase-heading">
+        <h2 id="product-showcase-title">Product Range</h2>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <?php
+          $productAccents = ['#168f88', '#43a876', '#4da9b5', '#7f9a96', '#c7804e', '#8c78b8', '#b95f70', '#6684a2'];
+          for ($i = 1; $i <= 45; $i++):
+            $number = str_pad((string) $i, 2, '0', STR_PAD_LEFT);
+            $accent = $productAccents[($i - 1) % count($productAccents)];
+        ?>
+          <button class="product-card" type="button" aria-label="View Product <?= $number ?> larger" style="--product-accent: <?= htmlspecialchars($accent) ?>">
+            <div class="product-card-label"><span>RAK PRODUCT</span><span><?= $number ?></span></div>
+            <div class="product-card-media">
+              <img src="assets/myimage/rak-product-<?= $number ?>.jpg" alt="RAK home appliance product <?= $number ?>" loading="lazy">
+            </div>
+            <h3 class="product-card-name">Product <?= $number ?></h3>
+          </button>
+        <?php endfor; ?>
+      </div>
+      <nav class="product-pagination" aria-label="Product pages">
+        <button id="product-page-previous" type="button" aria-label="Previous product page">Previous</button>
+        <span class="product-pagination-status" id="product-page-status" aria-live="polite"></span>
+        <button id="product-page-next" type="button" aria-label="Next product page">Next</button>
+      </nav>
+    </section>
 
-    <div class="gallery" id="gallery">
-      <?php foreach ($products as $i => $p): $wide = !empty($p[3]); ?>
-        <button class="tile<?= $wide ? ' is-wide' : '' ?>" type="button" style="--accent: <?= $p[2] ?>" aria-label="View <?= htmlspecialchars($p[0]) ?>">
-          <img src="assets/myimage/<?= htmlspecialchars($p[1]) ?>" alt="<?= htmlspecialchars($p[0]) ?> RAK mixer grinder" loading="lazy">
-        </button>
-      <?php endforeach; ?>
-    </div>
-
-    <p class="catalog-note"><b>RAK</b> &nbsp; Designed for daily use <span>•</span> Made to perform</p>
   </main>
+
+  <dialog class="product-preview" aria-label="Product image preview">
+    <button class="product-preview-close" type="button" aria-label="Close product preview">&times;</button>
+    <button class="product-preview-nav product-preview-previous" type="button" aria-label="Previous product">&#8249;</button>
+    <button class="product-preview-nav product-preview-next" type="button" aria-label="Next product">&#8250;</button>
+    <figure class="product-preview-figure">
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+    <p class="product-preview-count" aria-live="polite"></p>
+  </dialog>
 
   <?php require __DIR__ . '/footer.php'; ?>
   <script>
@@ -188,7 +258,6 @@ $total = count($products);
       const stage = document.getElementById('stage');
       const slides = [...stage.querySelectorAll('.slide')];
       const dots = [...stage.querySelectorAll('.dot')];
-      const tiles = [...document.querySelectorAll('.tile')];
       const DURATION = 5000;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let active = 0, timer = null;
@@ -206,7 +275,6 @@ $total = count($products);
           d.classList.toggle('is-active', i === active);
           d.setAttribute('aria-selected', i === active ? 'true' : 'false');
         });
-        tiles.forEach((t, i) => t.classList.toggle('is-active', i === active));
         stage.style.setProperty('--accent', slides[active].dataset.accent);
         restart();
       }
@@ -251,28 +319,75 @@ $total = count($products);
       });
       stage.addEventListener('pointercancel', () => { startX = null; });
 
-      // gallery: click → show in stage
-      tiles.forEach((t, i) => t.addEventListener('click', () => {
-        show(i);
-        const r = stage.getBoundingClientRect();
-        if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      }));
-
-      // gallery reveal
-      if ('IntersectionObserver' in window && !reduced) {
-        const io = new IntersectionObserver(entries => entries.forEach(en => {
-          if (!en.isIntersecting) return;
-          const t = en.target;
-          t.style.transitionDelay = (tiles.indexOf(t) % 4) * 80 + 'ms';
-          t.classList.add('is-in');
-          setTimeout(() => { t.style.transitionDelay = ''; }, 1000);
-          io.unobserve(t);
-        }), { threshold: .12 });
-        tiles.forEach(t => io.observe(t));
-      } else tiles.forEach(t => t.classList.add('is-in'));
-
       show(0);
     })();
+
+    const productGrid = document.getElementById('product-grid');
+    const productCards = [...productGrid.querySelectorAll('.product-card')];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const productPagePrevious = document.getElementById('product-page-previous');
+    const productPageNext = document.getElementById('product-page-next');
+    const productPageStatus = document.getElementById('product-page-status');
+    let currentProductPage = 0;
+    function getProductPageSize() {
+      return 15;
+    }
+    function showProductPage(page) {
+      const pageSize = getProductPageSize();
+      const pageCount = Math.ceil(productCards.length / pageSize);
+      currentProductPage = Math.max(0, Math.min(page, pageCount - 1));
+      const firstCard = currentProductPage * pageSize;
+      productCards.forEach((card, index) => {
+        card.hidden = index < firstCard || index >= firstCard + pageSize;
+      });
+      productPageStatus.textContent = `Page ${currentProductPage + 1} of ${pageCount}`;
+      productPagePrevious.disabled = currentProductPage === 0;
+      productPageNext.disabled = currentProductPage === pageCount - 1;
+    }
+    productPagePrevious.addEventListener('click', () => showProductPage(currentProductPage - 1));
+    productPageNext.addEventListener('click', () => showProductPage(currentProductPage + 1));
+    window.addEventListener('resize', () => showProductPage(currentProductPage));
+    showProductPage(0);
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      productGrid.classList.add('is-animated');
+      const productObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          productObserver.unobserve(entry.target);
+        });
+      }, { threshold: .12 });
+      productCards.forEach(card => productObserver.observe(card));
+    }
+
+    const productPreview = document.querySelector('.product-preview');
+    const productPreviewImage = productPreview.querySelector('img');
+    const productPreviewCaption = productPreview.querySelector('figcaption');
+    const productPreviewCount = productPreview.querySelector('.product-preview-count');
+    let activeProduct = 0;
+    function showProduct(index) {
+      activeProduct = (index + productCards.length) % productCards.length;
+      const card = productCards[activeProduct];
+      const image = card.querySelector('img');
+      productPreviewImage.src = image.src;
+      productPreviewImage.alt = image.alt;
+      productPreviewCaption.textContent = `Product ${String(activeProduct + 1).padStart(2, '0')}`;
+      productPreviewCount.textContent = `${activeProduct + 1} / ${productCards.length}`;
+    }
+    productCards.forEach((card, index) => card.addEventListener('click', () => {
+      showProduct(index);
+      productPreview.showModal();
+    }));
+    productPreview.querySelector('.product-preview-close').addEventListener('click', () => productPreview.close());
+    productPreview.querySelector('.product-preview-previous').addEventListener('click', () => showProduct(activeProduct - 1));
+    productPreview.querySelector('.product-preview-next').addEventListener('click', () => showProduct(activeProduct + 1));
+    productPreview.addEventListener('click', event => {
+      if (event.target === productPreview) productPreview.close();
+    });
+    productPreview.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') showProduct(activeProduct - 1);
+      if (event.key === 'ArrowRight') showProduct(activeProduct + 1);
+    });
   </script>
 </body>
 </html>
