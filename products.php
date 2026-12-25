@@ -22,7 +22,7 @@ $total = count($products);
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Explore RAK Appliances mixer grinders, designed for reliable everyday performance.">
   <title>Mixers &amp; Grinders | RAK Appliances</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=34">
   <style>
     .catalog-page { background: #f4f9f8; color: #143b38; }
     .catalog-page > .header { position: relative; top: 0; z-index: 10; padding: 18px 20px; background: #087f7b; }

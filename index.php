@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <?php require __DIR__ . "/includes/favicon.php"; ?>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>RAK Appliances | Built to Perform, Designed to Last</title>
   <meta name="description" content="RAK Appliances manufactures dependable mixer grinders and motors for home appliances, serving markets across India, Asia and the Gulf.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=21">
+  <link rel="stylesheet" href="assets/css/style.css?v=34">
   <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body>
@@ -20,7 +20,30 @@
     <?php require __DIR__ . '/header.php'; ?>
 
     <!-- Hero video: m1 plays first, then m2, then loops back -->
-    <video class="hero-video" id="heroVideo" src="assets/myimage/m1.mp4" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <video class="hero-video" id="heroVideo" src="assets/myimage/m1.mp4" muted playsinline webkit-playsinline autoplay preload="auto" aria-hidden="true"></video>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <h1>Built to Perform,<br>Designed to Last</h1>
+      <span class="title-line"></span>
+
+      <p class="hero-text">Delivering dependable home appliance solutions with modern design, trusted quality, and performance for everyday living.</p>
+
+      <ul class="features">
+        <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Premium Build Quality</li>
+        <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Reliable Performance</li>
+        <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Modern Appliance Solutions</li>
+      </ul>
+
+      <div class="hero-buttons">
+        <a href="products.php" class="btn btn-primary">Explore Products
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+        <a href="contact.php" class="btn btn-outline">Get in Touch
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+    </div>
 
     <div class="hero-controls">
       <div class="hero-counter">
@@ -175,6 +198,7 @@
         <h4>Mixer Grinder</h4>
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
+<<<<<<< HEAD
         <div class="product-img"><img src="assets/myimage/rak-product-57.jpg" alt="RAK mixer grinder product"></div>
         <h4>Mixer Grinder</h4>
       </a>
@@ -188,6 +212,13 @@
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
         <div class="product-img"><img src="assets/myimage/rak-product-65.jpg" alt="RAK mixer grinder product"></div>
+=======
+        <div class="product-img"><img src="assets/myimage/2mixer.png" alt="Mixer Grinder"></div>
+        <h4>Mixer Grinder</h4>
+      </a>
+      <a href="products.php" class="product-card" data-cat="mixer">
+        <div class="product-img"><img src="assets/myimage/3mixer.png" alt="Mixer Grinder"></div>
+>>>>>>> f0304312a31620f428ff2e785a67c7711929fad8
         <h4>Mixer Grinder</h4>
       </a>
       <a href="manufacturing.php" class="product-card" data-cat="motor">
@@ -258,6 +289,12 @@
     (function () {
       const video = document.getElementById('heroVideo');
       if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      // iOS Low Power Mode blocks autoplay until the first touch
+      ['touchstart', 'click'].forEach(ev => document.addEventListener(ev, () => {
+        if (video.paused) video.play().catch(() => {});
+      }, { once: true, passive: true }));
       const playlist = ['assets/myimage/m1.mp4', 'assets/myimage/m2.mp4'];
       const cur = document.getElementById('heroCur');
       const bar = document.getElementById('heroBar');
@@ -266,12 +303,26 @@
 
       document.getElementById('heroTotal').textContent = pad(playlist.length);
 
+      const hero = document.querySelector(".hero");
+      const content = document.querySelector(".hero-content");
+      function placeContent(idx) {
+        // video 2 has its own text, so hide the hero text and buttons while it plays
+        hero.classList.toggle("hero-clean", idx === 1);
+      }
+      placeContent(0);
+
       function go(i) {
+<<<<<<< HEAD
       current = (i + playlist.length) % playlist.length;
+=======
+        const next = (i + playlist.length) % playlist.length;
+        current = next;
+>>>>>>> f0304312a31620f428ff2e785a67c7711929fad8
         video.src = playlist[current];
         cur.textContent = pad(current + 1);
-        bar.style.width = '0%';
+        bar.style.width = "0%";
         video.play().catch(() => {});
+        placeContent(current);
       }
 
       video.addEventListener('ended', () => go(current + 1));
@@ -361,7 +412,7 @@
 
       /* drag to scroll on desktop */
       let down = false, startX = 0, startLeft = 0, moved = false;
-      track.addEventListener('mousedown', e => { down = true; moved = false; startX = e.pageX; startLeft = track.scrollLeft; track.classList.add('dragging'); });
+      track.addEventListener('mousedown', e => { if (e.button !== 0) return; e.preventDefault(); down = true; moved = false; startX = e.pageX; startLeft = track.scrollLeft; track.classList.add('dragging'); });
       window.addEventListener('mouseup', () => { down = false; track.classList.remove('dragging'); });
       track.addEventListener('mousemove', e => {
         if (!down) return;
