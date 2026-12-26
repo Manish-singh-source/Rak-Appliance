@@ -198,7 +198,6 @@
         <h4>Mixer Grinder</h4>
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
-<<<<<<< HEAD
         <div class="product-img"><img src="assets/myimage/rak-product-57.jpg" alt="RAK mixer grinder product"></div>
         <h4>Mixer Grinder</h4>
       </a>
@@ -212,13 +211,6 @@
       </a>
       <a href="products.php" class="product-card" data-cat="mixer">
         <div class="product-img"><img src="assets/myimage/rak-product-65.jpg" alt="RAK mixer grinder product"></div>
-=======
-        <div class="product-img"><img src="assets/myimage/2mixer.png" alt="Mixer Grinder"></div>
-        <h4>Mixer Grinder</h4>
-      </a>
-      <a href="products.php" class="product-card" data-cat="mixer">
-        <div class="product-img"><img src="assets/myimage/3mixer.png" alt="Mixer Grinder"></div>
->>>>>>> f0304312a31620f428ff2e785a67c7711929fad8
         <h4>Mixer Grinder</h4>
       </a>
       <a href="manufacturing.php" class="product-card" data-cat="motor">
@@ -312,12 +304,7 @@
       placeContent(0);
 
       function go(i) {
-<<<<<<< HEAD
       current = (i + playlist.length) % playlist.length;
-=======
-        const next = (i + playlist.length) % playlist.length;
-        current = next;
->>>>>>> f0304312a31620f428ff2e785a67c7711929fad8
         video.src = playlist[current];
         cur.textContent = pad(current + 1);
         bar.style.width = "0%";
