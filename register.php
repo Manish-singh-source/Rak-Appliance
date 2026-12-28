@@ -25,7 +25,7 @@ function rv(string $key, $default = '') {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=34">
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
   <style>
     .register-page {
       background: #f5faf9;
@@ -379,7 +379,7 @@ function rv(string $key, $default = '') {
                 <input id="fullName" name="full_name" type="text" autocomplete="name" value="<?= e(rv('full_name')) ?>" required>
               </div>
               <div class="form-field">
-                <label for="companyName">Company / Shop Name <span class="optional">(Optional)</span></label>
+                <label for="companyName">Company <span class="optional">(Optional)</span></label>
                 <input id="companyName" name="company_name" type="text" autocomplete="organization" value="<?= e(rv('company_name')) ?>">
               </div>
               <div class="form-field">

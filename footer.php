@@ -52,7 +52,7 @@
             <ul class="f-contact">
               <li>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="#1a8279"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-                <span>Unit No-B, Plot, No-1, 36,<br>Chandivali Farm Rd, opp. Shree Ram Darshan Apartment,<br>Yadav Nagar, Chandivali, Powai, Andheri, Mumbai,<br>Maharashtra 400072</span>
+                <span>Unit No. B, Plot No. 36, Chandivali Farms, Near ICICI Bank Tower, Opp. Mhada Building No. 1, Chandivali, Mumbai – 400072.</span>
               </li>
               <li>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a8279" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>

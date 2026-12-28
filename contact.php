@@ -31,7 +31,7 @@ function cv(string $key, string $default = ''): string {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=34">
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
   <style>
     .contact-page {
       min-height: 100vh;
@@ -382,7 +382,7 @@ function cv(string $key, string $default = ''): string {
               </span>
               <div>
                 <span class="contact-detail-label">Visit us</span>
-                <address>Unit No-B, Plot No-1, 36, Chandivali Farm Road, opposite Shree Ram Darshan Apartment, Yadav Nagar, Chandivali, Powai, Andheri, Mumbai, Maharashtra 400072</address>
+                <address>Unit No. B, Plot No. 36, Chandivali Farms, Near ICICI Bank Tower, Opp. Mhada Building No. 1, Chandivali, Mumbai – 400072.</address>
               </div>
             </li>
             <li class="contact-detail">
@@ -405,7 +405,7 @@ function cv(string $key, string $default = ''): string {
             </li>
           </ul>
 
-          <a class="contact-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Unit+No-B%2C+Plot+No-1%2C+36+Chandivali+Farm+Road%2C+Mumbai+400072" target="_blank" rel="noopener noreferrer">
+          <a class="contact-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Unit+No.+B%2C+Plot+No.+36%2C+Chandivali+Farms%2C+Near+ICICI+Bank+Tower%2C+Opp.+Mhada+Building+No.+1%2C+Chandivali%2C+Mumbai+400072" target="_blank" rel="noopener noreferrer">
             Get directions <span aria-hidden="true">→</span>
           </a>
         </aside>

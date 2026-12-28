@@ -704,6 +704,19 @@ body { animation: rakPageFade .6s ease-out both; }
 
 .cat-btn:hover { background: #0b4540; }
 
+/* Keep category copy clear of the product photography on laptop widths. */
+@media (min-width: 1301px) and (max-width: 1500px) {
+  .cat-content { padding-left: 48px; }
+  .cat-motor .cat-content { padding-left: 48px; }
+  .cat-content h3 { font-size: 46px; }
+  .cat-content p {
+    max-width: 205px;
+    font-size: 20px;
+    margin-top: 20px;
+  }
+  .cat-btn { margin-top: 28px; }
+}
+
 @media (max-width: 1300px) {
   .cat-card { height: 360px; }
   .cat-content { padding-left: 40px !important; }
