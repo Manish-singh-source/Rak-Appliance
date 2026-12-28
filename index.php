@@ -148,6 +148,7 @@
             <div class="partner-card"><img src="assets/myimage/panasonic logo final.png" alt="Panasonic"></div>
             <div class="partner-card"><img src="assets/myimage/croma cert.png" alt="Croma"></div>
             <div class="partner-card"><img src="assets/myimage/partners sowbghya.png" alt="Sowbhagya"></div>
+            <div class="partner-card"><img src="assets/myimage/tata-logo.jpg" alt="Tata"></div>
           </div>
           <div class="partners-grid" aria-hidden="true">
             <div class="partner-card"><img src="assets/myimage/cookwell certificate.png" alt=""></div>
@@ -163,6 +164,7 @@
             <div class="partner-card"><img src="assets/myimage/panasonic logo final.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/croma cert.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/partners sowbghya.png" alt=""></div>
+            <div class="partner-card"><img src="assets/myimage/tata-logo.jpg" alt=""></div>
           </div>
         </div>
       </div>
