@@ -49,7 +49,7 @@
       <div class="hero-counter">
         <span class="hero-cur" id="heroCur">01</span>
         <span class="hero-track"><i id="heroBar"></i></span>
-        <span class="hero-total" id="heroTotal">02</span>
+      <span class="hero-total" id="heroTotal">02</span>
       </div>
       <div class="hero-nav">
         <button type="button" id="heroPrev">PREV</button>
