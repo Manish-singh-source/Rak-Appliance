@@ -400,7 +400,7 @@ function cv(string $key, string $default = ''): string {
               </span>
               <div>
                 <span class="contact-detail-label">Call us</span>
-                <a href="tel:+919870206980">+91 98702 06980</a>
+                <a href="tel:+918097063332">+91 80970 63332</a>
               </div>
             </li>
           </ul>

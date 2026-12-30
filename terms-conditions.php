@@ -10,7 +10,7 @@ $termsMarkdown = str_replace(
     [
         '',
         '**Email:** [inquiry@rakappliances.com](mailto:inquiry@rakappliances.com)',
-        '**Contact:** [☎ +91 98702 06980](tel:+919870206980)',
+        '**Contact:** [☎ +91 80970 63332](tel:+918097063332)',
     ],
     $termsMarkdown
 );

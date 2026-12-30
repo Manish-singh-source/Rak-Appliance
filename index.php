@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=35">
+  <link rel="stylesheet" href="assets/css/style.css?v=36">
   <?php require_once __DIR__ . '/includes/analytics-tracking.php'; ?>
 </head>
 <body>
@@ -136,15 +136,13 @@
         <div class="partners-track">
           <div class="partners-grid">
             <div class="partner-card"><img src="assets/myimage/cookwell certificate.png" alt="Cookwell"></div>
-            <div class="partner-card"><img src="assets/myimage/tata-logo.jpg" alt="Tata"></div>
-            <div class="partner-card"><img src="assets/myimage/croma cert.png" alt="Croma"></div>
+            <div class="partner-card"><img class="partner-croma" src="assets/myimage/croma tata logo final.png" alt="Croma, A Tata Enterprise"></div>
             <div class="partner-card"><img src="assets/myimage/agera certificate.png" alt="Agera"></div>
             <div class="partner-card"><img src="assets/myimage/oscar certificate.png" alt="Oscar"></div>
             <div class="partner-card"><img src="assets/myimage/elora certificate.png" alt="Elora"></div>
             <div class="partner-card"><img src="assets/myimage/vivento certificate.png" alt="Vivento"></div>
             <div class="partner-card"><img src="assets/myimage/talal certificate.png" alt="Talal Group of Companies"></div>
-            <div class="partner-card"><img src="assets/myimage/tata-logo.jpg" alt="Tata"></div>
-            <div class="partner-card"><img src="assets/myimage/croma cert.png" alt="Croma"></div>
+            <div class="partner-card"><img class="partner-croma" src="assets/myimage/croma tata logo final.png" alt="Croma, A Tata Enterprise"></div>
             <div class="partner-card"><img src="assets/myimage/thangamcertificate.png" alt="Thangam"></div>
             <div class="partner-card"><img src="assets/myimage/bonzun certificate.png" alt="Bonzun"></div>
             <div class="partner-card"><img src="assets/myimage/isonic certificate.png" alt="iSonic"></div>
@@ -154,15 +152,13 @@
           </div>
           <div class="partners-grid" aria-hidden="true">
             <div class="partner-card"><img src="assets/myimage/cookwell certificate.png" alt=""></div>
-            <div class="partner-card"><img src="assets/myimage/tata-logo.jpg" alt=""></div>
-            <div class="partner-card"><img src="assets/myimage/croma cert.png" alt=""></div>
+            <div class="partner-card"><img class="partner-croma" src="assets/myimage/croma tata logo final.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/agera certificate.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/oscar certificate.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/elora certificate.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/vivento certificate.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/talal certificate.png" alt=""></div>
-            <div class="partner-card"><img src="assets/myimage/tata-logo.jpg" alt=""></div>
-            <div class="partner-card"><img src="assets/myimage/croma cert.png" alt=""></div>
+            <div class="partner-card"><img class="partner-croma" src="assets/myimage/croma tata logo final.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/thangamcertificate.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/bonzun certificate.png" alt=""></div>
             <div class="partner-card"><img src="assets/myimage/isonic certificate.png" alt=""></div>

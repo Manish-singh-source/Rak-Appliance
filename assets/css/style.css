@@ -832,6 +832,11 @@ body { animation: rakPageFade .6s ease-out both; }
   transition: transform .35s, box-shadow .35s;
 }
 
+.partner-card img.partner-croma {
+  object-fit: cover;
+  object-position: center 46%;
+}
+
 .partner-card.partner-card-copy { display: none; }
 
 .partners-grid-2 .partner-card { height: 133px; }
